@@ -9,8 +9,9 @@
 .murmur span:nth-child(even) { margin-left: -0.6em; }
 .intro { display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 8vh, 90px) clamp(20px, 3vw, 56px) clamp(40px, 8vh, 90px) var(--m); }
 .name { font-size: 1.5em; line-height: 1.2; }
+.status { margin-top: 0.5em; font-weight: 500; }
 .home h1 { margin: 0.35em 0 0.42em; font-size: clamp(42px, 5.1vw, 98px); }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.7em 0 1.5em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.7em; }
 
 /* numbers */
 .numbers { display: grid; grid-template-columns: 1.1fr 3fr; gap: 24px clamp(24px, 4vw, 80px); padding: clamp(28px, 4vh, 44px) var(--m); }

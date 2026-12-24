@@ -50,13 +50,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
         <div className={css.intro}>
           <p className={css.name}>{site.name}</p>
+          <p className={css.status}>{t("status")}</p>
           <h1>{t("tagline")}</h1>
           <p className="max-w-[33em] text-muted">{t("intro")}</p>
           <p className={css.actions}>
             <Link href="/projects" className="sweep">{t("ctaProjects")}</Link>
             <Link href="/notes" className="sweep sweep-quiet">{t("ctaNotes")}</Link>
           </p>
-          <p>{t("status")}</p>
         </div>
         <SystemMap
           title={m("title")}
