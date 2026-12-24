@@ -31,9 +31,9 @@ export default async function NotePage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const l = locale as Locale;
-  const data = getNote(slug);
+  const data = getNote(slug, l);
   if (!data) notFound();
-  const { meta, content } = data;
+  const { meta, content, lang } = data;
   const card = getNoteCard(meta, l);
 
   return (
@@ -49,7 +49,7 @@ export default async function NotePage({
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <span className="kicker">{noteTypes[card.type][l]}</span>
-        {card.tags.map((tag) => (
+        {card.tags.filter((tag) => tag !== noteTypes[card.type][l]).map((tag) => (
           <span key={tag} className="font-mono text-[0.82rem] text-faint">
             {tag}
           </span>
@@ -60,7 +60,10 @@ export default async function NotePage({
       </PageBand>
 
       <div className="mx-auto max-w-3xl px-5 pb-16 pt-10">
-      <div>
+      {lang !== l ? (
+        <p className="mb-8 text-sm text-muted">Cette note est rédigée en anglais.</p>
+      ) : null}
+      <div lang={lang}>
         <Markdown>{content}</Markdown>
       </div>
 

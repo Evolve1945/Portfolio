@@ -37,7 +37,7 @@ export function NotesBoard({
 }: {
   cards: NoteCard[];
   tabs: { type: NoteType; name: string }[];
-  labels: { title: string; all: string };
+  labels: { title: string; all: string; hint?: string };
 }) {
   const [type, setType] = useState<NoteType | null>(null);
   const section = useRef<HTMLElement>(null);
@@ -62,6 +62,7 @@ export function NotesBoard({
       <h2 id="notes-board-title" className="font-display text-3xl tracking-tight">
         {labels.title}
       </h2>
+      {labels.hint ? <p className="mt-2 text-sm text-muted">{labels.hint}</p> : null}
       <div className={css.tabs} role="group" aria-labelledby="notes-board-title">
         {all.map((tab) => {
           const Icon = tab.type ? icons[tab.type] : null;

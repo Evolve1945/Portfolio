@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const W = 800;
 const H = 416;
-const C = { deep: "#14021e", night: "#250536", card: "#42195a", plum: "#6c2f7c", rose: "#93658a", mauve: "#c296b4", bone: "#efe3ea", brass: "#e8b04a", brassDark: "#b07d24", brassMid: "#cf9632" };
+const C = { deep: "#14021e", night: "#250536", card: "#3f2050", plum: "#5b366c", rose: "#8a6c87", mauve: "#b79db3", bone: "#efe3ea", brass: "#e0bd86", brassDark: "#a5834f", brassMid: "#c4a06a" };
 const VARIANTS = 4;
 
 function random(seed) {

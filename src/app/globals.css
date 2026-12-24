@@ -9,11 +9,11 @@
 :root {
   --night: #250536;
   --deep: #14021e; /* navigation bar */
-  --plum: #6c2f7c;
-  --mauve: #c296b4;
+  --plum: #4f2a61;
+  --mauve: #b79db3;
   --bone: #efe3ea;
-  --brass: #e8b04a;
-  --coral: #ff8f73;
+  --brass: #e0bd86;
+  --coral: #ea9d8a;
 
   --background: var(--bone);
   --surface: #f8f1f5;
@@ -32,7 +32,7 @@
   /* Text at the back of the first screen. */
   --back: #e4cfde;
   /* Digital-garden node colours, one per note group. */
-  --node-components: #6c2f7c;
+  --node-components: #4f2a61;
   --node-integrations: #a35c86;
   --node-guides: #9a640f;
   --node-review: #c0452b;
@@ -52,22 +52,22 @@
   --signal: var(--link);
   --grid: rgba(239, 227, 234, 0.07);
   --back: #331241;
-  --node-components: #e8b04a;
-  --node-integrations: #c296b4;
+  --node-components: #e0bd86;
+  --node-integrations: #b79db3;
   --node-guides: #efe3ea;
-  --node-review: #ff8f73;
+  --node-review: #ea9d8a;
 }
 
 /* A section, header or footer with its own colour: everything inside follows. */
 .on-mauve {
   --link: var(--night);
-  --back: #b98ba9;
+  --back: #ab90a7;
   --background: var(--mauve);
-  --surface: #cfa9c3;
+  --surface: #c6b0c2;
   --foreground: var(--night);
   --muted: #3a1249;
   --faint: #431853;
-  --border: #93658a;
+  --border: #8c7088;
   --accent: var(--night);
   --accent-fg: var(--bone);
 }
@@ -100,13 +100,13 @@
 .on-plum {
   --link: #f7d3b5;
   --signal: var(--link);
-  --back: #7a3b8a;
+  --back: #5a346d;
   --background: var(--plum);
-  --surface: #7b3d8b;
+  --surface: #5c3670;
   --foreground: var(--bone);
   --muted: #eadbe6;
   --faint: #e3cfe0;
-  --border: #9a62a8;
+  --border: #7d5a8e;
   --accent: var(--brass);
   --accent-fg: var(--night);
 }
@@ -198,6 +198,9 @@ body {
 /* Rendered garden notes (react-markdown output). */
 .note-content {
   line-height: 1.7;
+}
+.note-content :is(h1, h2, h3, h4) {
+  scroll-margin-top: 5rem; /* a linked section stops below the sticky header */
 }
 .note-content h2 {
   font-family: var(--font-display), serif;

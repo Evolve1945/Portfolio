@@ -107,7 +107,11 @@ export default async function NotesPage({
           }))}
           labels={
             l === "fr"
-              ? { title: "Toutes les notes", all: "Toutes" }
+              ? {
+                  title: "Toutes les notes",
+                  all: "Toutes",
+                  hint: "Les résumés sont en français ; la plupart des notes complètes sont en anglais.",
+                }
               : { title: "All notes", all: "All" }
           }
         />

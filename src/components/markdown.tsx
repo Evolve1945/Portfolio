@@ -3,13 +3,24 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
+import { Link } from "@/i18n/navigation";
+import { headingIds } from "@/lib/heading-ids";
 
 export function Markdown({ children }: { children: string }) {
   return (
     <div className="note-content">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[[rehypeHighlight, { detect: true, ignoreMissing: true }]]}
+        rehypePlugins={[headingIds, [rehypeHighlight, { detect: true, ignoreMissing: true }]]}
+        components={{
+          a: ({ href = "", title, children }) =>
+            href.startsWith("/") ? (
+              // Inside the site, Link keeps the reader's language.
+              <Link href={href} title={title}>{children}</Link>
+            ) : (
+              <a href={href} title={title}>{children}</a>
+            ),
+        }}
       >
         {children}
       </ReactMarkdown>
