@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/page-header";
+import { namedPageMetadata } from "@/lib/seo";
 import { rncpBlocks, rncpMeta, priorityLabel, type RncpPriority } from "@/data/rncp";
 import { getProject } from "@/data/projects";
 
@@ -10,6 +11,14 @@ const pill: Record<RncpPriority, string> = {
   build: "border-accent/60 text-foreground",
   neglect: "border-border text-faint",
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return namedPageMetadata(params, "rncp");
+}
 
 export default async function RncpPage({
   params,

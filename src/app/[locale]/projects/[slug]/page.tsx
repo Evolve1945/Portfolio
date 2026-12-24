@@ -10,6 +10,7 @@ import { complexityLabel, themeLabel, sectionLabel } from "@/data/taxonomy";
 import { getRepoStats } from "@/lib/github";
 import { readExcerpt } from "@/lib/excerpts";
 import { Markdown } from "@/components/markdown";
+import { pageMetadata } from "@/lib/seo";
 import { ProjectMedia } from "@/components/project-media";
 import { site } from "@/data/site";
 
@@ -20,13 +21,16 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const p = getProject(slug);
   // The root layout's title template already appends the site name.
-  return { title: p ? p.name : site.name };
+  if (!p) return { title: "404", robots: { index: false } };
+  return pageMetadata({ locale, path: `/projects/${slug}`, title: p.name, description: p.tagline[locale as Locale] });
 }
+
+const heading = "font-display text-2xl tracking-tight";
 
 const traceNote: Record<Locale, string> = {
   en: "Commit activity, languages and last-active date are wired in by the daily GitHub pipeline.",
@@ -86,7 +90,7 @@ export default async function ProjectPage({
           {themeLabel[p.theme][l]}
         </span>
         {p.aiAssisted ? (
-          <span className="rounded border border-signal/40 px-1.5 py-0.5 font-mono text-[0.8rem] uppercase tracking-wider text-signal">
+          <span className="rounded border border-border px-1.5 py-0.5 font-mono text-[0.8rem] uppercase tracking-wider text-foreground">
             {ui("builtWithAi")}
           </span>
         ) : null}
@@ -120,7 +124,7 @@ export default async function ProjectPage({
       <div className="mx-auto max-w-3xl px-5 pb-16 pt-6">
 
       {p.metrics?.length ? (
-        <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4">
+        <dl className={`mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border max-sm:[&>:last-child:nth-child(odd)]:col-span-2 ${p.metrics.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
           {p.metrics.map((m, i) => (
             <div key={i} className="bg-surface px-4 py-4">
               <dt className="font-display text-2xl tracking-tight">{m.value}</dt>
@@ -144,7 +148,7 @@ export default async function ProjectPage({
 
       {p.value?.[l]?.length ? (
         <section className="mt-8 rounded-xl border border-accent/30 bg-surface p-5">
-          <h2 className="kicker">{sectionLabel.value[l]}</h2>
+          <h2 className={heading}>{sectionLabel.value[l]}</h2>
           <ul className="mt-3 space-y-2.5">
             {p.value[l].map((point, i) => (
               <li key={i} className="flex gap-2.5 leading-relaxed">
@@ -168,7 +172,7 @@ export default async function ProjectPage({
       <div className="mt-10 space-y-8">
         {sections.map((s) => (
           <section key={s.key}>
-            <h2 className="kicker">{sectionLabel[s.key][l]}</h2>
+            <h2 className={heading}>{sectionLabel[s.key][l]}</h2>
             <div className="mt-2 space-y-3 leading-relaxed">
               {s.paras.map((para, i) => (
                 <p key={i}>{para}</p>
@@ -179,7 +183,7 @@ export default async function ProjectPage({
 
         {p.aiAssisted && p.defend ? (
           <section className="rounded-xl border border-border bg-surface p-5">
-            <h2 className="kicker text-signal">{sectionLabel.defend[l]}</h2>
+            <h2 className={heading}>{sectionLabel.defend[l]}</h2>
             <p className="mt-2 leading-relaxed">{p.defend[l]}</p>
           </section>
         ) : null}
@@ -198,7 +202,7 @@ export default async function ProjectPage({
 
       {p.excerpts?.length ? (
         <div className="mt-12">
-          <h2 className="kicker">
+          <h2 className={heading}>
             {l === "fr" ? "Code sélectionné" : "Selected code"}
           </h2>
           <p className="mt-1 text-sm text-faint">

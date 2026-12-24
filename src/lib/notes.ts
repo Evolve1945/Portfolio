@@ -23,6 +23,9 @@ export function getNotes(): NoteMeta[] {
   return JSON.parse(fs.readFileSync(indexPath, "utf8")) as NoteMeta[];
 }
 
+/** Some vault notes carry two metadata blocks; the sync removes the first, this removes the other. */
+const withoutMetadata = (text: string) => text.replace(/^(?:---\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)\s*)+/, "");
+
 export function getNote(
   slug: string,
   locale: Locale = "en",
@@ -33,7 +36,7 @@ export function getNote(
   const lang = locale === "fr" && fs.existsSync(french) ? "fr" : "en";
   const file = lang === "fr" ? french : path.join(dir, `${slug}.md`);
   if (!fs.existsSync(file)) return null;
-  return { meta, content: fs.readFileSync(file, "utf8"), lang };
+  return { meta, content: withoutMetadata(fs.readFileSync(file, "utf8")), lang };
 }
 
 export function noteTitle(slug: string): string {

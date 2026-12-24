@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { PageHeader } from "@/components/page-header";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/data/site";
 
 // Update this date whenever the policy changes.
@@ -100,7 +101,7 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const c = content[locale as Locale];
-  return { title: c.title, description: c.intro };
+  return pageMetadata({ locale, path: "/privacy", title: c.title, description: c.intro });
 }
 
 export default async function PrivacyPage({
@@ -115,7 +116,7 @@ export default async function PrivacyPage({
 
   return (
     <>
-      <PageHeader kicker={c.kicker} title={c.title} intro={c.intro} />
+      <PageHeader kicker={c.kicker} title={c.title} intro={c.intro} narrow />
 
       <div className="mx-auto max-w-3xl px-5 py-12">
         <p className="kicker">

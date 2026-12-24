@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/page-header";
+import { namedPageMetadata } from "@/lib/seo";
 import { ScrollTimeline } from "@/components/motion/scroll-timeline";
 import { projects } from "@/data/projects";
 import { complexityLabel, type Complexity } from "@/data/taxonomy";
@@ -16,6 +17,14 @@ const learnedLabel: Record<Locale, string> = {
   en: "Learned: ",
   fr: "Appris : ",
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return namedPageMetadata(params, "journey");
+}
 
 export default async function JourneyPage({
   params,
@@ -35,7 +44,7 @@ export default async function JourneyPage({
 
   return (
     <>
-      <PageHeader kicker={t("kicker")} title={t("title")} intro={t("intro")} />
+      <PageHeader kicker={t("kicker")} title={t("title")} intro={t("intro")} narrow />
 
       <div className="mx-auto max-w-3xl px-5 py-20">
         <ScrollTimeline>

@@ -8,6 +8,7 @@ import type { Locale } from "@/i18n/routing";
 import { getNotes, getNote, noteTitle } from "@/lib/notes";
 import { getNoteCard, noteTypes } from "@/lib/note-cards";
 import { Markdown } from "@/components/markdown";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getNotes().map((n) => ({ slug: n.slug }));
@@ -16,11 +17,17 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const data = getNote(slug);
-  return { title: data ? `${data.meta.title} — Notes` : "Notes" };
+  if (!data) return { title: "404", robots: { index: false } };
+  return pageMetadata({
+    locale,
+    path: `/notes/${slug}`,
+    title: `${data.meta.title} — Notes`,
+    description: getNoteCard(data.meta, locale as Locale).summary || undefined,
+  });
 }
 
 export default async function NotePage({
@@ -56,7 +63,7 @@ export default async function NotePage({
         ))}
       </div>
 
-      <h1 className="mt-3 font-display text-4xl tracking-tight">{meta.title}</h1>
+      <h1 lang="en" className="mt-3 font-display text-4xl tracking-tight">{meta.title}</h1>
       </PageBand>
 
       <div className="mx-auto max-w-3xl px-5 pb-16 pt-10">
@@ -70,7 +77,7 @@ export default async function NotePage({
       {meta.backlinks.length > 0 ? (
         <div className="mt-12 border-t border-border pt-6">
           <span className="kicker">{l === "fr" ? "Lié depuis" : "Linked from"}</span>
-          <ul className="mt-3 space-y-1.5">
+          <ul lang="en" className="mt-3 space-y-1.5">
             {meta.backlinks.map((s) => (
               <li key={s}>
                 <Link

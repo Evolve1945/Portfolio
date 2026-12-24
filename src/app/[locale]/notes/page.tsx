@@ -1,11 +1,20 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { PageHeader } from "@/components/page-header";
+import { namedPageMetadata } from "@/lib/seo";
 import { NodeField } from "@/components/systems/node-field";
 import { NotesGraph, groupColor } from "@/components/notes-graph";
 import { NotesBoard } from "@/components/notes-board";
 import { getNotes } from "@/lib/notes";
 import { getNoteCards, noteTypes, type NoteType } from "@/lib/note-cards";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return namedPageMetadata(params, "notes");
+}
 
 export default async function NotesPage({
   params,

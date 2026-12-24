@@ -25,13 +25,15 @@ export function PageHeader({
   kicker,
   title,
   intro,
+  narrow,
 }: {
   kicker: string;
   title: string;
   intro?: string;
+  narrow?: boolean;
 }) {
   return (
-    <PageBand words={intro ?? title}>
+    <PageBand words={intro ?? title} narrow={narrow}>
       <p className="kicker">{kicker}</p>
       <h1 className="mt-3 font-display text-5xl tracking-tight sm:text-6xl">{title}</h1>
       {intro ? <p className="mt-5 max-w-2xl text-lg leading-relaxed">{intro}</p> : null}

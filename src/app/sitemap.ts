@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/now",
     "/cv",
     "/contact",
+    "/privacy",
   ];
   const dynamic = [
     ...projects.map((p) => `/projects/${p.slug}`),

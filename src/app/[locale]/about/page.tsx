@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { PageHeader } from "@/components/page-header";
+import { namedPageMetadata } from "@/lib/seo";
 
 const bio: Record<Locale, string[]> = {
   en: [
@@ -61,9 +62,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "pages.about" });
-  return { title: t("title"), description: t("intro") };
+  return namedPageMetadata(params, "about");
 }
 
 export default async function AboutPage({

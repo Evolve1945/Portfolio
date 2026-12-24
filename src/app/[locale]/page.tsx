@@ -11,7 +11,12 @@ import { skillCategories, type SubSkill } from "@/data/skills";
 import { complexityLabel, type SkillLevel } from "@/data/taxonomy";
 import { site } from "@/data/site";
 import { getGithub } from "@/lib/github";
+import { pageMetadata } from "@/lib/seo";
 import css from "./home.module.css";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  return pageMetadata({ locale: (await params).locale, path: "" });
+}
 
 // Everything below comes from the data files, so the page follows them:
 // GitHub numbers (refreshed daily), projects and skills.

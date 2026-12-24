@@ -83,19 +83,7 @@ export async function generateMetadata({
         "max-video-preview": -1,
       },
     },
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { fr: "/fr", en: "/en" },
-    },
-    openGraph: {
-      type: "website",
-      siteName: site.name,
-      locale: locale === "fr" ? "fr_FR" : "en_US",
-      url: `${site.url}/${locale}`,
-      title,
-      description,
-    },
-    twitter: { card: "summary_large_image", title, description },
+    // Addresses and sharing cards belong to each page: see lib/seo.ts.
   };
 }
 

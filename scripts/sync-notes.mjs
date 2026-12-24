@@ -69,7 +69,8 @@ function stripFrontmatter(raw) {
   const end = raw.indexOf("\n---", 3);
   if (end === -1) return { body: raw, tags: [] };
   const fm = raw.slice(3, end);
-  const body = raw.slice(end + 4).replace(/^\s*\n/, "");
+  const rest = raw.slice(end + 4).replace(/^\s*\n/, "");
+  const body = stripFrontmatter(rest).body; // some notes have a second block
   const m = fm.match(/tags:\s*\[([^\]]*)\]/);
   const tags = m
     ? m[1].split(",").map((t) => t.trim().replace(/['"]/g, "")).filter(Boolean)

@@ -1,11 +1,12 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
 export function LocaleSwitch() {
   const locale = useLocale();
+  const t = useTranslations("locale");
   const pathname = usePathname();
   const router = useRouter();
 
@@ -13,7 +14,7 @@ export function LocaleSwitch() {
     <div
       className="flex items-center overflow-hidden rounded-md border border-border font-mono text-[0.84rem]"
       role="group"
-      aria-label="Language"
+      aria-label={t("label")}
     >
       {routing.locales.map((l) => (
         <button

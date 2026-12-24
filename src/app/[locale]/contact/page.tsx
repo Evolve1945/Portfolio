@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Mail } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 import { PageHeader } from "@/components/page-header";
+import { namedPageMetadata } from "@/lib/seo";
 import { GithubMark, LinkedinMark } from "@/components/brand-icons";
 import { CopyEmailCard } from "@/components/copy-email";
 import { site } from "@/data/site";
@@ -39,6 +40,14 @@ const looking: Record<
   },
 };
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return namedPageMetadata(params, "contact");
+}
+
 export default async function ContactPage({
   params,
 }: {
@@ -69,7 +78,7 @@ export default async function ContactPage({
 
   return (
     <>
-      <PageHeader kicker={t("kicker")} title={t("title")} intro={t("intro")} />
+      <PageHeader kicker={t("kicker")} title={t("title")} intro={t("intro")} narrow />
 
       <div className="mx-auto max-w-3xl px-5 pt-12">
         <div className="rounded-xl border border-border bg-surface p-6">

@@ -23,7 +23,7 @@ export function NavLinks() {
       : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <nav className="hidden flex-1 items-center gap-5 text-sm text-muted md:flex">
+    <nav aria-label={t("menu")} className="hidden flex-1 items-center gap-5 text-sm text-muted md:flex">
       {NAV.map((item) => {
         const active = isActive(item.href);
 

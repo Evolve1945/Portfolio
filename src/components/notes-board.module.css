@@ -38,3 +38,7 @@
 @media (max-width: 767px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+@media print {
+  .grid > li > * { opacity: 1 !important; transform: none !important; }
+}

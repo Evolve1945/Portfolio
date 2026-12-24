@@ -26,7 +26,12 @@ export function ProjectMedia({
   const [zoomed, setZoomed] = useState(false);
   const [nat, setNat] = useState<{ w: number; h: number } | null>(null);
 
-  const close = useCallback(() => setOpen(null), []);
+  // A native dialog keeps the keyboard inside, closes with Escape and gives the focus back.
+  const dialog = useRef<HTMLDialogElement>(null);
+  const close = useCallback(() => dialog.current?.close(), []);
+  useEffect(() => {
+    if (open !== null && !dialog.current?.open) dialog.current?.showModal();
+  }, [open]);
   // Recompute the crisp cap and reset zoom for each newly-shown image.
   useEffect(() => {
     setCap(undefined);
@@ -44,8 +49,7 @@ export function ProjectMedia({
   useEffect(() => {
     if (open === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      else if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowRight") go(1);
       else if (e.key === "ArrowLeft") go(-1);
     };
     document.addEventListener("keydown", onKey);
@@ -54,7 +58,7 @@ export function ProjectMedia({
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [open, close, go]);
+  }, [open, go]);
 
   // Swipe left/right on touch devices.
   const touchX = useRef<number | null>(null);
@@ -141,14 +145,14 @@ export function ProjectMedia({
       </div>
 
       {open !== null ? (
-        <div
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={dialog}
           aria-label={images[open].alt[locale]}
+          onClose={() => setOpen(null)}
           onClick={close}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          className="fixed inset-0 z-[70] flex flex-col bg-background/95 backdrop-blur"
+          className="fixed inset-0 z-[70] m-0 flex h-full max-h-none w-full max-w-none flex-col border-0 bg-background/95 p-0 text-foreground backdrop-blur"
         >
           <div className="flex items-center justify-between gap-3 px-4 py-3">
             <span className="font-mono text-[0.84rem] text-faint">
@@ -242,7 +246,7 @@ export function ProjectMedia({
           >
             {images[open].alt[locale]}
           </p>
-        </div>
+        </dialog>
       ) : null}
     </>
   );

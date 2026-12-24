@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { PageHeader } from "@/components/page-header";
+import { namedPageMetadata } from "@/lib/seo";
 
 // Update this date whenever the page changes.
 const updated = "2026-07-25";
@@ -88,6 +89,14 @@ const blocks: Record<Locale, { h: string; items: string[] }[]> = {
   ],
 };
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return namedPageMetadata(params, "now");
+}
+
 export default async function NowPage({
   params,
 }: {
@@ -101,7 +110,7 @@ export default async function NowPage({
 
   return (
     <>
-      <PageHeader kicker={t("kicker")} title={t("title")} intro={t("intro")} />
+      <PageHeader kicker={t("kicker")} title={t("title")} intro={t("intro")} narrow />
 
       <div className="mx-auto max-w-3xl px-5 py-12">
         <p className="kicker">

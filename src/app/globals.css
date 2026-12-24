@@ -198,6 +198,7 @@ body {
 /* Rendered garden notes (react-markdown output). */
 .note-content {
   line-height: 1.7;
+  overflow-wrap: anywhere; /* long paths and addresses never widen the page on a phone */
 }
 .note-content :is(h1, h2, h3, h4) {
   scroll-margin-top: 5rem; /* a linked section stops below the sticky header */
@@ -269,6 +270,7 @@ body {
   margin: 1.5rem 0;
 }
 .note-content table {
+  overflow-wrap: normal;
   /* Scroll wide tables inside their own box so they never widen the page on mobile. */
   display: block;
   width: max-content;

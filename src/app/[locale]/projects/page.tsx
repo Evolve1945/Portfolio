@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { PageHeader } from "@/components/page-header";
+import { namedPageMetadata } from "@/lib/seo";
 import { ProjectCard } from "@/components/project-card";
 import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { projects, byRecency } from "@/data/projects";
@@ -13,9 +14,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "pages.projects" });
-  return { title: t("title"), description: t("intro") };
+  return namedPageMetadata(params, "projects");
 }
 
 export default async function ProjectsPage({

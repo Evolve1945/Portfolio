@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/page-header";
+import { namedPageMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/motion/reveal";
 import { skillCategories } from "@/data/skills";
 import { getProject } from "@/data/projects";
@@ -41,9 +42,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "pages.skills" });
-  return { title: t("title"), description: t("intro") };
+  return namedPageMetadata(params, "skills");
 }
 
 export default async function SkillsPage({

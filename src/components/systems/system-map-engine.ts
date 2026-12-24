@@ -63,7 +63,7 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
     vx: (Math.random() - 0.5) * 0.0007, vy: (Math.random() - 0.5) * 0.0007, hitAt: -Infinity, focus: 0,
   }));
   const jammer = { ...HOME, open: 0, target: 0, held: false };
-  const story = { agent: Math.max(0, copy.names.indexOf(FIRST_TO_FAIL)), step: "talk" as Step, since: 0, placedAt: null as number | null };
+  const story = { agent: Math.max(0, copy.names.indexOf(FIRST_TO_FAIL)), step: "talk" as Step, since: 0, placedAt: null as number | null, only: -1 };
   let signals: Signal[] = [];
   let width = 1, height = 1, floor = 1, range = 1, roof = 0.14;
   let pointer = { x: -9999, y: -9999 };
@@ -77,8 +77,10 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
   const at = (a: Agent) => [a.x * width, a.y * floor] as const;
   const toJammer = (a: Agent) => Math.hypot((a.x - jammer.x) * width, (a.y - jammer.y) * floor);
   const inZone = (a: Agent) => jammer.open > 0.05 && toJammer(a) < range * jammer.open;
-  // In the story only the failing agent is cut off; when the visitor places the jammer, everyone in range is.
-  const isCut = (a: Agent) => inZone(a) && (story.placedAt !== null || a === agents[story.agent]);
+  // The one agent that is cut off: the failing one in the story, or the one the visitor chose to silence.
+  // -1 when the visitor placed the jammer by hand: then everyone in range is cut off.
+  const target = () => (story.placedAt === null ? story.agent : story.only);
+  const isCut = (a: Agent) => inZone(a) && (target() < 0 || a === agents[target()]);
   const reach = () => Math.min(width, floor) * 0.34;
   const neighbours = (i: number) =>
     agents
@@ -109,7 +111,9 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
     if (selected < 0 && el.status.textContent !== sentence) el.status.textContent = sentence;
   };
   const sayPlaced = () =>
-    say(copy.placed, agents.filter((a) => toJammer(a) < range).map((a) => a.name).join(", ") || copy.nobody);
+    story.only >= 0
+      ? say(copy.silenced, agents[story.only].name)
+      : say(copy.placed, agents.filter((a) => toJammer(a) < range).map((a) => a.name).join(", ") || copy.nobody);
   const select = (i: number) => {
     if (selected >= 0) el.nodes[selected].setAttribute("aria-pressed", "false");
     selected = i;
@@ -138,7 +142,13 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
     const [x, y] = at(a), size = clamp(width / 46, 12, 15) * (strong ? 1.12 : 1);
     g.font = `${strong ? 600 : 500} ${size}px ${FONT}`;
     const w = g.measureText(a.name).width;
-    g.fillText(a.name, x + 14 + w > width - 10 ? x - 14 - w : x + 13, y);
+    const left = x + 14 + w > width - 10 ? x - 14 - w : x + 13;
+    if (isCut(a)) { // a light plate keeps the dark name readable where it leaves the light zone
+      g.fillStyle = BONE;
+      g.beginPath(); g.roundRect(left - 4, y - size * 0.8, w + 8, size * 1.6, 4); g.fill();
+      g.fillStyle = NIGHT;
+    }
+    g.fillText(a.name, left, y);
   };
   const drawPlate = (a: Agent, background: string, progress: number) => {
     const [x, y] = at(a), size = clamp(width / 42, 14, 17);
@@ -196,9 +206,7 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
     if (failing) return; // its name is drawn last, on a plate
     g.fillStyle = inZone(a) ? NIGHT : BONE;
     if (i === story.agent && story.step !== "talk") drawName(a, true);
-    else if (near || (cut && story.placedAt !== null)) {
-      g.globalAlpha = cut ? 0.72 : 1; drawName(a, false); g.globalAlpha = 1;
-    }
+    else if (near || (cut && story.placedAt !== null)) drawName(a, false);
   };
   const draw = () => {
     g.clearRect(0, 0, width, height);
@@ -222,15 +230,16 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
     spin += dt * 0.0022;
     agents.forEach((a, i) => { a.focus += ((i === hovered || i === selected ? 1 : 0) - a.focus) * Math.min(1, dt / 70); });
   };
+  const makeRoom = (a: Agent, strength: number) => { // healthy agents leave the zone
+    const dx = (a.x - jammer.x) * width, dy = (a.y - jammer.y) * floor, d = Math.hypot(dx, dy) || 1, far = range * 1.16;
+    if (d < far) { const push = (strength * (far - d)) / d; a.x += (dx * push) / width; a.y += (dy * push) / floor; }
+  };
   const drift = (a: Agent, i: number, k: number) => {
     const frozen = i === hovered || i === selected; // a chosen agent holds still, the others go on
-    const pace = frozen ? 0 : i === story.agent && story.step !== "talk" ? 0.15 : 1;
+    const pace = frozen ? 0 : i === story.only || (i === story.agent && story.step !== "talk") ? 0.15 : 1;
     a.x += a.vx * k * pace;
     a.y += a.vy * k * pace;
-    if (jammer.target && story.placedAt === null && i !== story.agent && !frozen) { // healthy agents make room
-      const dx = (a.x - jammer.x) * width, dy = (a.y - jammer.y) * floor, d = Math.hypot(dx, dy) || 1, far = range * 1.16;
-      if (d < far) { const push = (Math.min(1, 0.09 * k) * (far - d)) / d; a.x += (dx * push) / width; a.y += (dy * push) / floor; }
-    }
+    if (jammer.target && target() >= 0 && i !== target() && !frozen) makeRoom(a, Math.min(1, 0.09 * k));
     const left = width > 620 ? (a.y > 0.4 && a.y < 0.66 ? 0.24 : 0.2) : 0.05; // the panel's stepped side
     if (a.x < left) { a.x = left; a.vx = Math.abs(a.vx); }
     if (a.x > 0.97) { a.x = 0.97; a.vx = -Math.abs(a.vx); }
@@ -281,7 +290,11 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
     if (jammer.held) return;
     if (story.placedAt !== null) {
       sayPlaced();
-      if (clock - story.placedAt > PLACED_FOR) { story.placedAt = null; jammer.target = 0; enter("talk"); }
+      if (clock - story.placedAt > PLACED_FOR) {
+        story.placedAt = null; story.only = -1; jammer.target = 0;
+        el.status.removeAttribute("aria-live"); // the story goes on by itself: stop announcing it
+        enter("talk");
+      }
       return;
     }
     const elapsed = clock - story.since, a = agents[story.agent];
@@ -311,12 +324,16 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
   const paint = () => { position(); draw(); };
 
   /* ---------- the visitor's turn ---------- */
-  const place = () => {
+  const place = (only = -1) => {
     story.step = "talk";
     story.placedAt = clock;
+    story.only = only;
     jammer.target = 1;
-    if (!running) jammer.open = 1;
     keepJammerInside();
+    if (!running) {
+      jammer.open = 1;
+      if (only >= 0) agents.forEach((a, i) => { if (i !== only) makeRoom(a, 1); });
+    }
     sayPlaced();
     if (!running) paint();
   };
@@ -337,10 +354,11 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
   });
   el.close.addEventListener("click", () => { const b = el.nodes[selected]; select(-1); b?.focus({ preventScroll: true }); }, on);
   el.silence.addEventListener("click", () => {
-    const a = agents[selected], b = el.nodes[selected];
+    const chosen = selected, a = agents[chosen], b = el.nodes[chosen];
     if (!a) return;
+    el.status.setAttribute("aria-live", "polite");
     jammer.x = a.x; jammer.y = under(a); jammer.open = 0;
-    select(-1); place(); b.focus({ preventScroll: true });
+    select(-1); place(chosen); b.focus({ preventScroll: true });
   }, on);
 
   let grab: { x: number; y: number; jx: number; jy: number; moved: boolean } | null = null;
