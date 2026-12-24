@@ -38,7 +38,7 @@
 }
 
 .dark {
-  --link: #f5bfe0;
+  --link: #e58cff;
   --background: var(--night);
   --surface: #330f48;
   --surface-2: #42195a;
@@ -48,7 +48,7 @@
   --border: #5b3069;
   --accent: var(--brass);
   --accent-fg: var(--night);
-  --signal: #e3aed0;
+  --signal: var(--link);
   --grid: rgba(239, 227, 234, 0.07);
   --back: #331241;
   --node-components: #e8b04a;
@@ -86,7 +86,7 @@
   --border: #cbaec3;
 }
 .on-deep {
-  --link: #f5bfe0;
+  --link: #e58cff;
   --background: var(--deep);
   --surface: #250536;
   --foreground: var(--bone);
@@ -97,8 +97,8 @@
   --accent-fg: var(--night);
 }
 .on-plum {
-  --link: #ffd3ec;
-  --signal: #ffd3ec;
+  --link: #eeb0ff;
+  --signal: #eeb0ff;
   --back: #7a3b8a;
   --background: var(--plum);
   --surface: #7b3d8b;
