@@ -4,44 +4,108 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ── Design tokens ───────────────────────────────────────────────────────
-   Editorial base (warm paper / ink) + systems accents (signal + data mono).
-   Light is default; .dark overrides. */
+   Eight flat colours. Night and bone trade places between the themes; plum and mauve
+   colour whole sections; brass marks what is active; coral is for errors only. */
 :root {
-  /* Softened light theme — warm paper, no pure-white surfaces, lower glare. */
-  --background: #f1efe8;
-  --surface: #f9f7f1;
-  --surface-2: #eae7dd;
-  --foreground: #272630;
-  --muted: #64626c;
-  --faint: #98969e;
-  --border: #e2dfd5;
-  --accent: #2f43e6;
+  --night: #250536;
+  --deep: #14021e; /* navigation bar */
+  --plum: #6c2f7c;
+  --mauve: #c296b4;
+  --bone: #efe3ea;
+  --brass: #e8b04a;
+  --coral: #ff8f73;
+
+  --background: var(--bone);
+  --surface: #f8f1f5;
+  --surface-2: #e2d0dc;
+  --foreground: var(--night);
+  --muted: #57326b;
+  --faint: #6d4a7d;
+  --border: #cbaec3;
+  --accent: var(--plum);
   --accent-fg: #ffffff;
-  --signal: #1f9d57;
-  --grid: rgba(20, 20, 26, 0.04);
-  /* Digital-garden node colours, one per note group (editorial systems palette). */
-  --node-components: #3b54d1;
-  --node-integrations: #1f9d57;
-  --node-guides: #b07d24;
-  --node-review: #8a53c7;
+  --signal: #8a2f63;
+  --grid: rgba(37, 5, 54, 0.07);
+  /* Text at the back of the first screen. */
+  --back: #e4cfde;
+  /* Digital-garden node colours, one per note group. */
+  --node-components: #6c2f7c;
+  --node-integrations: #a35c86;
+  --node-guides: #9a640f;
+  --node-review: #c0452b;
 }
 
 .dark {
-  --background: #0a0a0c;
-  --surface: #131316;
-  --surface-2: #1b1b1f;
-  --foreground: #ececee;
-  --muted: #a0a0a8;
-  --faint: #6c6c74;
-  --border: #262629;
-  --accent: #7f8dff;
-  --accent-fg: #0a0a0c;
-  --signal: #34d27f;
-  --grid: rgba(255, 255, 255, 0.05);
-  --node-components: #8b97ff;
-  --node-integrations: #34d27f;
-  --node-guides: #d9ad5c;
-  --node-review: #bd93f0;
+  --background: var(--night);
+  --surface: #330f48;
+  --surface-2: #42195a;
+  --foreground: var(--bone);
+  --muted: #d0b3cb;
+  --faint: #b893b4;
+  --border: #5b3069;
+  --accent: var(--brass);
+  --accent-fg: var(--night);
+  --signal: #e3aed0;
+  --grid: rgba(239, 227, 234, 0.07);
+  --back: #331241;
+  --node-components: #e8b04a;
+  --node-integrations: #c296b4;
+  --node-guides: #efe3ea;
+  --node-review: #ff8f73;
+}
+
+/* A section, header or footer with its own colour: everything inside follows. */
+.on-mauve {
+  --background: var(--mauve);
+  --surface: #cfa9c3;
+  --foreground: var(--night);
+  --muted: #3a1249;
+  --faint: #431853;
+  --border: #93658a;
+  --accent: var(--night);
+  --accent-fg: var(--bone);
+}
+/* "paper" is the opposite of the page: bone on a dark page, night on a light one. */
+.on-paper {
+  --background: var(--night);
+  --foreground: var(--bone);
+  --muted: #d0b3cb;
+  --faint: #b893b4;
+  --border: #5b3069;
+}
+.dark .on-paper {
+  --background: var(--bone);
+  --foreground: var(--night);
+  --muted: #57326b;
+  --faint: #6d4a7d;
+  --border: #cbaec3;
+}
+.on-deep {
+  --background: var(--deep);
+  --surface: #250536;
+  --foreground: var(--bone);
+  --muted: #d0b3cb;
+  --faint: #b893b4;
+  --border: #4a2458;
+  --accent: var(--brass);
+  --accent-fg: var(--night);
+}
+.on-plum {
+  --background: var(--plum);
+  --surface: #7b3d8b;
+  --foreground: var(--bone);
+  --muted: #eadbe6;
+  --faint: #e3cfe0;
+  --border: #9a62a8;
+  --accent: var(--brass);
+  --accent-fg: var(--night);
+}
+.on-mauve,
+.on-paper,
+.on-deep,
+.on-plum {
+  background: var(--background);
+  color: var(--foreground);
 }
 
 @theme inline {
@@ -55,10 +119,17 @@
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-signal: var(--signal);
+  --color-night: var(--night);
 
   --font-display: var(--font-fraunces);
   --font-sans: var(--font-plex-sans);
   --font-mono: var(--font-plex-mono);
+
+  /* Square edges everywhere, like the stepped shapes. */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
 }
 
 html {
@@ -84,12 +155,10 @@ body {
   border-radius: 2px;
 }
 
-/* Mono uppercase label used for "systems"-style kickers and data readouts. */
+/* Small label above data and lists. */
 .kicker {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
   color: var(--faint);
 }
 
@@ -240,4 +309,39 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* A button whose colour crosses with a stepped front. */
+.sweep {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-block;
+  padding: 0.72em 1.2em;
+  font-weight: 500;
+  background: var(--fill, var(--accent));
+  color: var(--text, var(--accent-fg));
+  transition: color 0.28s;
+}
+.sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--over, var(--mauve));
+  clip-path: polygon(0 0, 0 0, 0 33%, 0 33%, 0 66%, 0 66%, 0 100%, 0 100%);
+  transition: clip-path 0.34s cubic-bezier(0.2, 0.75, 0.15, 1);
+}
+.sweep:hover,
+.sweep:focus-visible {
+  color: var(--night);
+}
+.sweep:hover::before,
+.sweep:focus-visible::before {
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 130% 33%, 130% 66%, 112% 66%, 112% 100%, 0 100%);
+}
+.sweep-quiet {
+  --fill: transparent;
+  --text: var(--foreground);
+  box-shadow: inset 0 0 0 2px var(--border);
 }

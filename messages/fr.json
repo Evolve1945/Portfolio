@@ -23,7 +23,15 @@
     "ctaNotes": "Lire les notes",
     "metricsTitle": "En direct de GitHub",
     "flagshipTitle": "Travaux sélectionnés",
-    "flagshipNote": "Remis en contexte, avec ce que j'en ai appris et la trace git derrière."
+    "flagshipNote": "Remis en contexte, avec ce que j'en ai appris et la trace git derrière.",
+    "updated": "Mis à jour le",
+    "repositories": "Dépôts",
+    "myCommits": "Commits écrits par moi",
+    "language": "Langage principal",
+    "skillsTitle": "Compétences",
+    "skillsNote": "Souligné : ce dont je suis sûr.",
+    "skillsLearning": "En apprentissage :",
+    "skillsAll": "Voir chaque compétence et sa preuve"
   },
   "pages": {
     "about": {
@@ -97,7 +105,8 @@
     "built": "Construit avec Next.js et TypeScript.",
     "source": "Code source",
     "rights": "Rudolf Krylov",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "jammer": "Le brouilleur est mon propre modèle 3D de l'appareil que porte Mute dans Rainbow Six Siege. Sans lien avec Ubisoft."
   },
   "theme": {
     "toggle": "Changer de thème",
@@ -109,5 +118,23 @@
     "label": "Langue",
     "fr": "Français",
     "en": "English"
+  },
+  "map": {
+    "title": "Carte du système",
+    "about": "Ecosystem coupe un agent qui échoue cinq fois de suite, pour qu'il n'entraîne pas les 22 autres. Sur cette carte, c'est le brouilleur de Mute qui s'en charge.",
+    "hintLead": "À vous :",
+    "hint": "cliquez sur un agent pour le découvrir, ou déplacez le brouilleur.",
+    "jammerLabel": "Le brouilleur de Mute. Déplacez-le avec les flèches.",
+    "listLabel": "Les 23 agents. Les flèches passent de l'un à l'autre.",
+    "silence": "Le faire taire",
+    "close": "Fermer",
+    "pause": "Pause",
+    "play": "Lecture",
+    "more": "Comment fonctionne le vrai",
+    "nobody": "personne",
+    "failing": "{agent} échoue. Ses erreurs atteignent ses voisins.",
+    "silenced": "{agent} est réduit au silence. Les autres continuent.",
+    "back": "{agent} répond à nouveau. Il est de retour.",
+    "placed": "Vous avez placé le brouilleur. Réduits au silence : {agent}."
   }
 }

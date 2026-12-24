@@ -21,6 +21,8 @@ jobs:
           node-version: 20
 
       - name: Fetch GitHub data
+        id: fetch
+        continue-on-error: true # what could be fetched is still published; the last step reports it
         env:
           # Set a fine-grained read-only PAT named PORTFOLIO_GH_TOKEN in repo secrets
           # to include private repos and raise the rate limit. Falls back to the
@@ -37,5 +39,12 @@ jobs:
             echo "No changes."
           else
             git commit -m "chore: refresh GitHub data"
+            git pull --rebase --autostash # someone may have pushed in the meantime
             git push
           fi
+
+      - name: Report a failed refresh
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error::Some data could not be refreshed, see the Fetch step."
+          exit 1

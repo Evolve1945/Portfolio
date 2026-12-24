@@ -7,8 +7,8 @@ import { MobileNav } from "./mobile-nav";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-5">
+    <header className="on-deep sticky top-0 z-40">
+      <div className="mx-auto flex h-14 max-w-[1760px] items-center gap-6 px-5 lg:px-[5vw]">
         <Link
           href="/"
           className="font-mono text-sm font-semibold tracking-tight"

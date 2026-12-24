@@ -329,7 +329,7 @@ export const projects: Project[] = [
   {
     slug: "chatbot",
     name: "Chatbot",
-    year: "2025",
+    year: "2023",
     theme: "ai",
     complexity: "applied",
     repo: "Chatbot",

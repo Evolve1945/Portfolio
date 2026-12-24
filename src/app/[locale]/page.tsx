@@ -1,143 +1,147 @@
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { SystemCanvas } from "@/components/systems/system-canvas";
-import { SiteBackground } from "@/components/systems/site-background";
-import { ProjectCard } from "@/components/project-card";
-import { Reveal } from "@/components/motion/reveal";
-import { Stagger, StaggerItem } from "@/components/motion/stagger";
-import { featuredProjects } from "@/data/projects";
-import { getGithub } from "@/lib/github";
+import { routing, type Locale } from "@/i18n/routing";
+import { SystemMap } from "@/components/systems/system-map";
+import { agents } from "@/data/agents";
+import { byRecency, projects } from "@/data/projects";
+import { skillCategories, type SubSkill } from "@/data/skills";
+import { complexityLabel, type SkillLevel } from "@/data/taxonomy";
 import { site } from "@/data/site";
+import { getGithub } from "@/lib/github";
+import css from "./home.module.css";
 
-type Locale = "fr" | "en";
+// Everything below comes from the data files, so the page follows them:
+// GitHub numbers (refreshed daily), projects and skills.
+const work = [...projects].sort(byRecency);
 
-// Live metrics from the daily GitHub pipeline (src/data/github.json).
-const gh = getGithub();
-const metrics = [
-  {
-    label: { fr: "Dépôts", en: "Repositories" },
-    value: gh.totals.repos ? String(gh.totals.repos) : "—",
-  },
-  {
-    label: { fr: "Commits", en: "Commits" },
-    value: gh.totals.commits ? String(gh.totals.commits) : "—",
-  },
-  {
-    label: { fr: "Langage principal", en: "Primary language" },
-    value: gh.totals.topLanguage ?? "—",
-  },
-];
+/** Text at the back of the first screen: real sentences from the case studies. */
+const murmur = (l: Locale) =>
+  work.map((p, i) => [...p.challenges[l], ...p.learned[l]].join(" ").slice(11 + i * 7, 81 + i * 7));
 
-// Featured projects come from src/data/projects.ts (single source of truth).
+/** "Resilience patterns (circuit breakers…)" → "Resilience patterns"; "Multilingual — FR native…" → "FR native…" */
+const short = (s: SubSkill, l: Locale) => s.name[l].split(" — ").at(-1)!.replace(/ \(.*\)$/, "");
+const atLevel = (list: SubSkill[], ...levels: SkillLevel[]) => list.filter((s) => levels.includes(s.level));
 
-export default async function HomePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound(); // e.g. /favicon.ico lands on this route
   setRequestLocale(locale);
-  const l = locale as Locale;
+  const l = locale;
   const t = await getTranslations("home");
+  const m = await getTranslations("map");
+  const nav = await getTranslations("nav");
+  const { totals, generatedAt } = getGithub();
 
   return (
-    <div>
-      {/* ── Hero ───────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden border-b border-border">
-        <SiteBackground />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-[1.4fr_1fr] md:py-28">
-          <div>
-            <p className="kicker text-muted">{t("status")}</p>
-
-            <h1 className="mt-5 font-display text-5xl leading-[1.05] tracking-tight sm:text-6xl">
-              {t("tagline")}
-            </h1>
-
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              {t("intro")}
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
-              >
-                {t("ctaProjects")}
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <Link
-                href="/notes"
-                className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2.5 text-sm transition-colors hover:border-foreground/30"
-              >
-                {t("ctaNotes")}
-              </Link>
-            </div>
-          </div>
-
-          {/* Live system-map banner (canvas) — the "systems accent" identity. */}
-          <div className="rounded-xl border border-border bg-surface p-4">
-            <div className="mb-3">
-              <span className="kicker">System map</span>
-            </div>
-            <SystemCanvas className="h-56 w-full" />
-            <p className="mt-2 font-mono text-[0.7rem] leading-relaxed text-faint">
-              {site.github} / ecosystem
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Live metrics ───────────────────────────────────────── */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-5 py-8">
-          <div className="mb-5 flex items-baseline justify-between">
-            <h2 className="kicker">{t("metricsTitle")}</h2>
-            {gh.generatedAt ? (
-              <span className="kicker">
-                {(l === "fr" ? "Mis à jour " : "Updated ") +
-                  gh.generatedAt.slice(0, 10)}
-              </span>
-            ) : null}
-          </div>
-          <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
-            {metrics.map((m) => (
-              <div key={m.label.en} className="bg-surface px-5 py-6">
-                <dt className="kicker">{m.label[l]}</dt>
-                <dd className="mt-2 font-display text-3xl tracking-tight">
-                  {m.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* ── Selected work ──────────────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-5 py-14">
-        <div className="mb-8 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="font-display text-3xl tracking-tight">
-              {t("flagshipTitle")}
-            </h2>
-            <p className="mt-2 max-w-md text-sm text-muted">{t("flagshipNote")}</p>
-          </div>
-          <Link
-            href="/projects"
-            className="hidden shrink-0 items-center gap-1.5 text-sm text-muted transition-colors hover:text-foreground sm:inline-flex"
-          >
-            {t("ctaProjects")}
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-        </div>
-
-        <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredProjects.map((p) => (
-            <StaggerItem key={p.slug} className="h-full">
-              <ProjectCard project={p} locale={l} />
-            </StaggerItem>
+    <div className={css.home}>
+      <section className={css.hero}>
+        <div className={css.murmur} aria-hidden>
+          {murmur(l).map((line, i) => (
+            <span key={i}>{line}</span>
           ))}
-        </Stagger>
+        </div>
+        <div className={css.intro}>
+          <p className={css.name}>{site.name}</p>
+          <h1>{t("tagline")}</h1>
+          <p className="max-w-[33em] text-muted">{t("intro")}</p>
+          <p className={css.actions}>
+            <Link href="/projects" className="sweep">{t("ctaProjects")}</Link>
+            <Link href="/notes" className="sweep sweep-quiet">{t("ctaNotes")}</Link>
+          </p>
+          <p>{t("status")}</p>
+        </div>
+        <SystemMap
+          title={m("title")}
+          names={agents.map((a) => a.name)}
+          roles={agents.map((a) => a.role[l])}
+          about={m("about")}
+          hintLead={m("hintLead")}
+          hint={m("hint")}
+          jammerLabel={m("jammerLabel")}
+          listLabel={m("listLabel")}
+          silence={m("silence")}
+          close={m("close")}
+          pause={m("pause")}
+          play={m("play")}
+          more={m("more")}
+          nobody={m("nobody")}
+          failing={m.raw("failing")}
+          silenced={m.raw("silenced")}
+          back={m.raw("back")}
+          placed={m.raw("placed")}
+        />
+      </section>
+
+      <section className={`on-paper ${css.numbers}`}>
+        <div>
+          <h2>{t("metricsTitle")}</h2>
+          {generatedAt ? (
+            <p className="kicker">
+              {t("updated")} <time dateTime={generatedAt}>{generatedAt.slice(0, 10)}</time>
+            </p>
+          ) : null}
+        </div>
+        <dl>
+          <div><dt>{t("repositories")}</dt><dd>{totals.repos}</dd></div>
+          <div><dt>{t("myCommits")}</dt><dd>{totals.myCommits}</dd></div>
+          <div><dt>{t("language")}</dt><dd>{totals.topLanguage ?? "—"}</dd></div>
+        </dl>
+      </section>
+
+      <section className={css.section}>
+        <h2>{t("flagshipTitle")}</h2>
+        <p className={css.note}>{t("flagshipNote")}</p>
+        <ul className={css.work}>
+          {work.map((p) => (
+            <li key={p.slug}>
+              <Link href={`/projects/${p.slug}`}>
+                <h3>{p.name.replace(/ \(.*\)$/, "")}</h3>
+                <p>{p.tagline[l]}</p>
+                <span className={css.facts}>
+                  {complexityLabel[p.complexity][l]}, {p.year}
+                  <br />
+                  {p.tags.slice(0, 3).join(", ")}
+                </span>
+                <i aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={`on-mauve ${css.section} ${css.skills}`}>
+        <h2>{t("skillsTitle")}</h2>
+        <p className={css.note}>{t("skillsNote")}</p>
+        <div className={css.rows}>
+          {skillCategories.map((c) => {
+            const learning = atLevel(c.subskills, "learning");
+            return (
+              <div key={c.id}>
+                <h3>{c.title[l]}</h3>
+                <div>
+                  <p>
+                    {[...atLevel(c.subskills, "confident"), ...atLevel(c.subskills, "practiced")].map((s, i) => (
+                      <span key={s.name.en}>
+                        {i ? ", " : ""}
+                        {s.level === "confident" ? <b>{short(s, l)}</b> : short(s, l)}
+                      </span>
+                    ))}
+                  </p>
+                  {learning.length ? (
+                    <p className="text-muted">
+                      {t("skillsLearning")} {learning.map((s) => short(s, l)).join(", ")}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <Link href="/skills" className={css.more} aria-label={`${t("skillsAll")} (${nav("skills")})`}>
+          {t("skillsAll")}
+        </Link>
       </section>
     </div>
   );

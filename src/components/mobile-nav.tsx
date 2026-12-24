@@ -61,7 +61,7 @@ export function MobileNav() {
             aria-hidden
             tabIndex={-1}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 top-14 z-40 bg-background/60 backdrop-blur-sm"
+            className="fixed inset-0 top-14 z-40 bg-night/70"
           />
           <nav
             id="mobile-nav-panel"

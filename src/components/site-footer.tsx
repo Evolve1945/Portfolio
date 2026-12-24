@@ -24,11 +24,11 @@ export function SiteFooter() {
   const year = 2026; // build-time constant; date APIs are unavailable in this sandbox
 
   return (
-    <footer className="border-t border-border">
+    <footer className="on-plum">
       {/* Contact CTA — shown on every page */}
       <div className="border-b border-border">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-md font-display text-xl leading-snug tracking-tight">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-14 sm:flex-row sm:items-end sm:justify-between">
+          <p className="max-w-2xl font-display text-3xl leading-tight tracking-tight sm:text-4xl">
             {home("status")}
           </p>
           <CopyEmail
@@ -37,7 +37,7 @@ export function SiteFooter() {
             label={ui("emailMe")}
             copiedLabel={ui("emailCopied")}
             icon={<Mail className="h-4 w-4" aria-hidden />}
-            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+            className="sweep !inline-flex shrink-0 items-center gap-2"
           />
         </div>
       </div>
@@ -62,7 +62,9 @@ export function SiteFooter() {
       </nav>
 
       <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 pb-9 pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-sm leading-relaxed">{t("built")}</p>
+        <p className="max-w-md leading-relaxed">
+          {t("built")} {t("jammer")}
+        </p>
 
         <div className="flex items-center gap-3">
           <span className="kicker mr-1 hidden sm:inline">

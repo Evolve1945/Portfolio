@@ -36,8 +36,8 @@ const traceLabels: Record<
   Locale,
   { commits: string; language: string; stars: string; active: string }
 > = {
-  en: { commits: "Commits", language: "Top language", stars: "Stars", active: "Last active" },
-  fr: { commits: "Commits", language: "Langage", stars: "Étoiles", active: "Dernière activité" },
+  en: { commits: "Commits by me", language: "Top language", stars: "Stars", active: "Last active" },
+  fr: { commits: "Commits de moi", language: "Langage", stars: "Étoiles", active: "Dernière activité" },
 };
 
 export default async function ProjectPage({
@@ -243,8 +243,8 @@ export default async function ProjectPage({
           {isPrivate ? (
             <p className="mt-1 text-sm text-faint">
               {l === "fr"
-                ? "Code gardé privé — statistiques issues du dépôt local."
-                : "Code kept private — stats read from the local repository."}
+                ? "Code gardé privé. Seuls ces chiffres sont publiés."
+                : "The code stays private. Only these numbers are published."}
             </p>
           ) : null}
           {stats ? (
@@ -252,7 +252,10 @@ export default async function ProjectPage({
               <div>
                 <dt className="kicker">{tl.commits}</dt>
                 <dd className="mt-1 font-display text-2xl tracking-tight">
-                  {stats.commits}
+                  {stats.myCommits}
+                  {stats.commits > stats.myCommits ? (
+                    <span className="text-base text-muted"> / {stats.commits}</span>
+                  ) : null}
                 </dd>
               </div>
               <div>
@@ -270,7 +273,7 @@ export default async function ProjectPage({
               <div>
                 <dt className="kicker">{tl.active}</dt>
                 <dd className="mt-1 font-display text-2xl tracking-tight">
-                  {stats.pushedAt ? stats.pushedAt.slice(0, 10) : "—"}
+                  {stats.myLastCommit ? stats.myLastCommit.slice(0, 10) : "—"}
                 </dd>
               </div>
             </dl>

@@ -1,10 +1,17 @@
 // Builds src/data/github.json for the self-updating layer.
 //
 // PUBLIC repos: pulled from the GitHub API (works in CI daily).
-// LOCAL/PRIVATE repos (e.g. Ecosystem): stats computed from the local git clone,
-//   so the repo can stay PRIVATE and never be exposed. Run `npm run fetch:github`
-//   locally to refresh these; in CI (no local clone) their last snapshot is preserved
-//   from the committed github.json, so public repos still auto-update daily.
+// PRIVATE repos (e.g. Ecosystem): three sources, in this order.
+//   1. The API, if PORTFOLIO_GH_TOKEN can read the repo (this is what makes CI update it).
+//   2. The local git clone, when the script runs on Rudolf's computer.
+//   3. The last snapshot in github.json, marked `source: "snapshot"`.
+//   Only numbers are ever written: no messages, file names or code.
+//
+// `commits` counts everyone, robots included. `myCommits` counts only what Rudolf wrote:
+// the daily refresh adds a robot commit every day, so the plain total grows by itself.
+//
+// Exits with an error (after writing the file) if a repo could not be refreshed for any
+// reason other than a private repo without access, so that CI reports it.
 //
 // "Primary language" prefers actual programming languages over markup/data, so a
 // Python project that also ships HTML/JSON still reads as Python.
@@ -16,7 +23,8 @@ import { fileURLToPath } from "node:url";
 
 const OWNER = "Evolve1945";
 const PUBLIC_REPOS = ["Portfolio", "Chatbot", "Cyberpix", "web-done"];
-const LOCAL_REPOS = [
+const MY_NAMES = ["Rudolf", OWNER]; // git author names used in local clones
+const PRIVATE_REPOS = [
   {
     name: "Ecosystem",
     path: "C:\\Users\\rudol\\Documents\\Claude\\Projects\\Ecosystem",
@@ -64,27 +72,26 @@ async function gh(path) {
   return res;
 }
 
-async function commitCount(repo, branch) {
-  const res = await gh(`/repos/${OWNER}/${repo}/commits?per_page=1${branch ? `&sha=${branch}` : ""}`);
-  const link = res.headers.get("link");
-  if (link) {
-    const m = link.match(/[?&]page=(\d+)>;\s*rel="last"/);
-    if (m) return Number(m[1]);
-  }
+// Number of commits and date of the latest one, for everyone or for one author.
+async function commitInfo(repo, branch, author) {
+  const q = new URLSearchParams({ per_page: "1", sha: branch, ...(author ? { author } : {}) });
+  const res = await gh(`/repos/${OWNER}/${repo}/commits?${q}`);
   const data = await res.json();
-  return Array.isArray(data) ? data.length : 0;
+  const last = (res.headers.get("link") ?? "").match(/[?&]page=(\d+)>;\s*rel="last"/);
+  return { count: last ? Number(last[1]) : data.length, date: data[0]?.commit?.author?.date ?? null };
 }
 
-async function fetchPublic(repo) {
+async function fetchApi(repo) {
   const meta = await (await gh(`/repos/${OWNER}/${repo}`)).json();
   const languages = await (await gh(`/repos/${OWNER}/${repo}/languages`)).json();
-  let commits = 0;
-  try { commits = await commitCount(repo, meta.default_branch); } catch {}
+  const all = await commitInfo(repo, meta.default_branch);
+  const mine = await commitInfo(repo, meta.default_branch, OWNER);
   return {
     name: meta.name, description: meta.description ?? null, url: meta.html_url,
-    private: false, stars: meta.stargazers_count ?? 0, forks: meta.forks_count ?? 0,
+    private: Boolean(meta.private), stars: meta.stargazers_count ?? 0, forks: meta.forks_count ?? 0,
     pushedAt: meta.pushed_at ?? null, topics: meta.topics ?? [],
-    languages, topLanguage: topLang(languages), commits,
+    languages, topLanguage: topLang(languages), commits: all.count,
+    myCommits: mine.count, myLastCommit: mine.date, source: "api",
   };
 }
 
@@ -109,11 +116,14 @@ function localLanguages(path) {
 function fetchLocal(r) {
   const commits = Number(git(r.path, "rev-list --count HEAD")) || 0;
   const pushedAt = git(r.path, "log -1 --format=%cI") || null;
+  const me = MY_NAMES.map((n) => `--author="^${n} <"`).join(" ");
   const languages = localLanguages(r.path);
   return {
     name: r.name, description: null, url: r.url, private: true,
     stars: 0, forks: 0, pushedAt, topics: [],
     languages, topLanguage: topLang(languages), commits,
+    myCommits: Number(git(r.path, `rev-list --count ${me} HEAD`)) || 0,
+    myLastCommit: git(r.path, `log -1 --format=%aI ${me}`) || null, source: "local",
   };
 }
 
@@ -127,26 +137,34 @@ async function main() {
 
   for (const repo of PUBLIC_REPOS) {
     try {
-      repos[repo] = await fetchPublic(repo);
-      console.log(`ok (public): ${repo} (${repos[repo].commits} commits, ${repos[repo].topLanguage})`);
+      repos[repo] = await fetchApi(repo);
+      console.log(`ok (api): ${repo} (${repos[repo].myCommits} of ${repos[repo].commits} commits by ${OWNER})`);
     } catch (e) {
-      if (prev[repo]) { repos[repo] = prev[repo]; console.log(`kept previous: ${repo}`); }
-      else errors.push(`${repo}: ${e.message}`);
+      if (prev[repo]) repos[repo] = { ...prev[repo], source: "snapshot" };
+      errors.push(`${repo}: ${e.message}`);
     }
   }
 
-  for (const r of LOCAL_REPOS) {
-    if (existsSync(r.path)) {
+  for (const r of PRIVATE_REPOS) {
+    let viaApi = null;
+    if (token) {
+      try { viaApi = await fetchApi(r.name); }
+      catch (e) { if (!/^(403|404) /.test(e.message)) errors.push(`${r.name}: ${e.message}`); }
+    }
+    if (viaApi) {
+      repos[r.name] = viaApi;
+      console.log(`ok (api, private): ${r.name} (${viaApi.myCommits} of ${viaApi.commits} commits by ${OWNER})`);
+    } else if (existsSync(r.path)) {
       try {
         repos[r.name] = fetchLocal(r);
-        console.log(`ok (local): ${r.name} (${repos[r.name].commits} commits, ${repos[r.name].topLanguage})`);
+        console.log(`ok (local): ${r.name} (${repos[r.name].myCommits} of ${repos[r.name].commits} commits by ${OWNER})`);
       } catch (e) {
-        if (prev[r.name]) { repos[r.name] = prev[r.name]; console.log(`kept previous: ${r.name}`); }
-        else errors.push(`${r.name}: ${e.message}`);
+        if (prev[r.name]) repos[r.name] = { ...prev[r.name], source: "snapshot" };
+        errors.push(`${r.name}: ${e.message}`);
       }
     } else if (prev[r.name]) {
-      repos[r.name] = prev[r.name];
-      console.log(`kept previous (no local clone): ${r.name}`);
+      repos[r.name] = { ...prev[r.name], source: "snapshot" };
+      console.log(`::warning::${r.name} is private and PORTFOLIO_GH_TOKEN cannot read it: kept the last snapshot`);
     } else {
       errors.push(`${r.name}: local clone not found at ${r.path}`);
     }
@@ -160,14 +178,17 @@ async function main() {
     repos: list.length,
     commits: list.reduce((s, r) => s + (r.commits || 0), 0),
     topLanguage: topLang(langTotals),
-    lastActive: list.map((r) => r.pushedAt).filter(Boolean).sort().at(-1) ?? null,
+    myCommits: list.reduce((s, r) => s + (r.myCommits || 0), 0),
+    // Rudolf's own latest commit: pushedAt would always be the robot's.
+    lastActive: list.map((r) => r.myLastCommit).filter(Boolean).map((d) => new Date(d).toISOString()).sort().at(-1) ?? null,
   };
 
   const out = { generatedAt: new Date().toISOString(), user: OWNER, authenticated: Boolean(token), totals, repos, errors };
   mkdirSync(dirname(dest), { recursive: true });
   writeFileSync(dest, JSON.stringify(out, null, 2) + "\n");
-  console.log(`\nwrote ${dest}\n  ${totals.repos} repos · ${totals.commits} commits · primary ${totals.topLanguage}`);
-  if (errors.length) for (const e of errors) console.log(`  ! ${e}`);
+  console.log(`\nwrote ${dest}\n  ${totals.repos} repos · ${totals.myCommits} of ${totals.commits} commits by ${OWNER} · primary ${totals.topLanguage}`);
+  for (const e of errors) console.log(`::error::${e}`);
+  if (errors.length) process.exitCode = 1;
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

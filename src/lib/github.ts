@@ -11,7 +11,13 @@ export interface RepoStats {
   topics: string[];
   languages: Record<string, number>;
   topLanguage: string | null;
+  /** Everyone's commits, robots included. */
   commits: number;
+  /** Only the commits Rudolf wrote. */
+  myCommits: number;
+  myLastCommit: string | null;
+  /** Where the numbers came from; "snapshot" means they could not be refreshed. */
+  source: string;
 }
 
 export interface GithubData {
@@ -21,6 +27,7 @@ export interface GithubData {
   totals: {
     repos: number;
     commits: number;
+    myCommits: number;
     topLanguage: string | null;
     lastActive: string | null;
   };

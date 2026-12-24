@@ -23,7 +23,15 @@
     "ctaNotes": "Read the notes",
     "metricsTitle": "Live from GitHub",
     "flagshipTitle": "Selected work",
-    "flagshipNote": "Framed in context, with what I learned and the git trace behind it."
+    "flagshipNote": "Framed in context, with what I learned and the git trace behind it.",
+    "updated": "Updated",
+    "repositories": "Repositories",
+    "myCommits": "Commits I wrote",
+    "language": "Main language",
+    "skillsTitle": "Skills",
+    "skillsNote": "Underlined: what I am sure of.",
+    "skillsLearning": "Still learning:",
+    "skillsAll": "See every skill and its proof"
   },
   "pages": {
     "about": {
@@ -97,7 +105,8 @@
     "built": "Built with Next.js and TypeScript.",
     "source": "Source",
     "rights": "Rudolf Krylov",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "jammer": "The jammer is my own 3D model of the device Mute carries in Rainbow Six Siege. Not affiliated with Ubisoft."
   },
   "theme": {
     "toggle": "Toggle theme",
@@ -109,5 +118,23 @@
     "label": "Language",
     "fr": "Français",
     "en": "English"
+  },
+  "map": {
+    "title": "System map",
+    "about": "Ecosystem cuts off an agent that fails five times in a row, so it can't drag the other 22 down. On this map, Mute's jammer does that job.",
+    "hintLead": "Your turn:",
+    "hint": "click an agent to meet it, or drag the jammer.",
+    "jammerLabel": "Mute's jammer. Use the arrow keys to move it.",
+    "listLabel": "The 23 agents. Arrow keys go from one to the next.",
+    "silence": "Silence it",
+    "close": "Close",
+    "pause": "Pause",
+    "play": "Play",
+    "more": "How the real one works",
+    "nobody": "nobody",
+    "failing": "{agent} is failing. Its errors reach its neighbours.",
+    "silenced": "{agent} is silenced. The others keep working.",
+    "back": "{agent} answers again. It is back.",
+    "placed": "You placed the jammer. Silenced: {agent}."
   }
 }
