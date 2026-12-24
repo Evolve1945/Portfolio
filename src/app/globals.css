@@ -24,8 +24,8 @@
   --border: #cbaec3;
   --accent: var(--plum);
   --accent-fg: #ffffff;
-  /* The accent is for filled boxes. Words use this one: mint on dark, because pink, orchid
-     and brass letters all sank into the purple. */
+  /* Links only: a soft colour that is easy on the eyes, and an underline that makes the
+     difference. Titles, labels and badges stay neutral. */
   --link: #7a2470;
   --signal: #8a2f63;
   --grid: rgba(37, 5, 54, 0.07);
@@ -39,7 +39,7 @@
 }
 
 .dark {
-  --link: #7fe3c4;
+  --link: #f0c4a0;
   --background: var(--night);
   --surface: #330f48;
   --surface-2: #42195a;
@@ -87,7 +87,7 @@
   --border: #cbaec3;
 }
 .on-deep {
-  --link: #7fe3c4;
+  --link: #f0c4a0;
   --background: var(--deep);
   --surface: #250536;
   --foreground: var(--bone);
@@ -98,7 +98,7 @@
   --accent-fg: var(--night);
 }
 .on-plum {
-  --link: #8eecce;
+  --link: #f7d3b5;
   --signal: var(--link);
   --back: #7a3b8a;
   --background: var(--plum);
@@ -144,6 +144,15 @@ html {
 @layer base {
   .text-link {
     font-weight: 500;
+  }
+  a.text-link {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
+  }
+  a.text-link:hover {
+    text-decoration-thickness: 3px;
   }
 }
 

@@ -92,7 +92,7 @@ export default async function SkillsPage({
             className="rounded-xl border border-border bg-surface p-5"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-border pb-3">
-              <h2 className="font-display text-xl tracking-tight text-link">
+              <h2 className="font-display text-xl tracking-tight text-muted">
                 {cat.rncpBlock ?? rncpPlaceholder[l]}
               </h2>
               <span className="font-display text-xl tracking-tight">

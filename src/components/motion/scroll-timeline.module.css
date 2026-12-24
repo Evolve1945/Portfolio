@@ -1,6 +1,6 @@
 .timeline { position: relative; }
 .timeline::before, .timeline::after { content: ""; position: absolute; left: 0; top: 0.5rem; bottom: 0; width: 3px; border-radius: 3px; background: var(--border); }
-.timeline::after { background: var(--link); transform-origin: top; transform: scaleY(var(--drawn, 1)); }
+.timeline::after { background: var(--accent); transform-origin: top; transform: scaleY(var(--drawn, 1)); }
 .timeline > li { position: relative; z-index: 1; padding: 0 0 2.75rem 2.25rem; }
 .timeline > li:last-child { padding-bottom: 0; }
 

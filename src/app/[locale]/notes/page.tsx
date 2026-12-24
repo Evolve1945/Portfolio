@@ -52,7 +52,7 @@ export default async function NotesPage({
               className="rounded-xl border border-border bg-surface p-5"
             >
               <div className="flex items-baseline gap-2">
-                <span className="font-mono text-[0.84rem] text-link">
+                <span className="font-mono text-[0.84rem] text-muted">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h2 className="font-display text-lg tracking-tight">

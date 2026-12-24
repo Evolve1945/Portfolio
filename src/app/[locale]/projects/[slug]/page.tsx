@@ -79,7 +79,7 @@ export default async function ProjectPage({
       </Link>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <span className="rounded border border-border px-1.5 py-0.5 font-mono text-[0.8rem] uppercase tracking-wider text-link">
+        <span className="rounded border border-border px-1.5 py-0.5 font-mono text-[0.8rem] uppercase tracking-wider text-foreground">
           {complexityLabel[p.complexity][l]}
         </span>
         <span className="font-mono text-[0.82rem] uppercase tracking-wider text-faint">
@@ -144,7 +144,7 @@ export default async function ProjectPage({
 
       {p.value?.[l]?.length ? (
         <section className="mt-8 rounded-xl border border-accent/30 bg-surface p-5">
-          <h2 className="kicker text-link">{sectionLabel.value[l]}</h2>
+          <h2 className="kicker">{sectionLabel.value[l]}</h2>
           <ul className="mt-3 space-y-2.5">
             {p.value[l].map((point, i) => (
               <li key={i} className="flex gap-2.5 leading-relaxed">

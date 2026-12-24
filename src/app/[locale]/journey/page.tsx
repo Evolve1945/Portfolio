@@ -42,12 +42,12 @@ export default async function JourneyPage({
           {items.map((p) => (
             <li key={p.slug}>
               <span
-                className="absolute -left-[7px] top-1 h-4 w-4 rounded-full border-4 border-background bg-link"
+                className="absolute -left-[7px] top-1 h-4 w-4 rounded-full border-4 border-background bg-accent"
                 aria-hidden
               />
               <div className="flex items-center gap-3">
                 <span className="font-mono text-lg text-foreground">{p.year}</span>
-                <span className="font-mono text-sm text-link">
+                <span className="font-mono text-sm text-muted">
                   {complexityLabel[p.complexity][l]}
                 </span>
               </div>
