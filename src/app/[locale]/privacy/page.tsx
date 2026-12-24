@@ -138,7 +138,7 @@ export default async function PrivacyPage({
               {c.contactBefore}
               <a
                 href={`mailto:${site.email}`}
-                className="text-accent hover:underline"
+                className="text-link hover:underline"
               >
                 {site.email}
               </a>

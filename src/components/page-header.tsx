@@ -1,5 +1,25 @@
-import { SiteBackground } from "@/components/systems/site-background";
-import { Reveal } from "@/components/motion/reveal";
+import type { ReactNode } from "react";
+import { BackText } from "./back-text";
+
+/** Coloured band at the top of a page: it separates the title from the content below. */
+export function PageBand({
+  children,
+  words,
+  narrow = false,
+}: {
+  children: ReactNode;
+  /** Text shown faintly at the back. */
+  words: string;
+  /** Lines the band up with pages that use the narrow reading column. */
+  narrow?: boolean;
+}) {
+  return (
+    <header className="on-plum relative isolate overflow-hidden rounded-b-[1.75rem]">
+      <BackText text={words} lines={3} />
+      <div className={`mx-auto px-5 py-14 sm:py-20 ${narrow ? "max-w-3xl" : "max-w-6xl"}`}>{children}</div>
+    </header>
+  );
+}
 
 export function PageHeader({
   kicker,
@@ -11,19 +31,10 @@ export function PageHeader({
   intro?: string;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border">
-      <SiteBackground />
-      <Reveal className="relative mx-auto max-w-6xl px-5 py-14">
-        <span className="kicker">{kicker}</span>
-        <h1 className="mt-3 font-display text-4xl tracking-tight sm:text-5xl">
-          {title}
-        </h1>
-        {intro ? (
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-            {intro}
-          </p>
-        ) : null}
-      </Reveal>
-    </section>
+    <PageBand words={intro ?? title}>
+      <p className="kicker">{kicker}</p>
+      <h1 className="mt-3 font-display text-5xl tracking-tight sm:text-6xl">{title}</h1>
+      {intro ? <p className="mt-5 max-w-2xl text-lg leading-relaxed">{intro}</p> : null}
+    </PageBand>
   );
 }

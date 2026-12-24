@@ -161,7 +161,7 @@ export function ProjectMedia({
               type="button"
               onClick={close}
               aria-label={locale === "fr" ? "Fermer" : "Close"}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:border-accent hover:text-link"
             >
               <X className="h-4 w-4" aria-hidden />
             </button>
@@ -176,7 +176,7 @@ export function ProjectMedia({
                   go(-1);
                 }}
                 aria-label={locale === "fr" ? "Image précédente" : "Previous image"}
-                className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface/80 text-foreground backdrop-blur transition-colors hover:border-accent hover:text-accent sm:left-4"
+                className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface/80 text-foreground backdrop-blur transition-colors hover:border-accent hover:text-link sm:left-4"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden />
               </button>
@@ -229,7 +229,7 @@ export function ProjectMedia({
                   go(1);
                 }}
                 aria-label={locale === "fr" ? "Image suivante" : "Next image"}
-                className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface/80 text-foreground backdrop-blur transition-colors hover:border-accent hover:text-accent sm:right-4"
+                className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface/80 text-foreground backdrop-blur transition-colors hover:border-accent hover:text-link sm:right-4"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden />
               </button>

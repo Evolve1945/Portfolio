@@ -64,7 +64,7 @@ export default async function SkillsPage({
       <div className="mx-auto max-w-6xl px-5 pt-8">
         <Link
           href="/rncp"
-          className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm transition-colors hover:border-accent hover:text-link"
         >
           {l === "fr"
             ? "Voir la cartographie complète des compétences RNCP"
@@ -92,7 +92,7 @@ export default async function SkillsPage({
             className="rounded-xl border border-border bg-surface p-5"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-border pb-3">
-              <h2 className="font-display text-xl tracking-tight text-accent">
+              <h2 className="font-display text-xl tracking-tight text-link">
                 {cat.rncpBlock ?? rncpPlaceholder[l]}
               </h2>
               <span className="font-display text-xl tracking-tight">
@@ -125,7 +125,7 @@ export default async function SkillsPage({
                             <Link
                               key={slug}
                               href={`/projects/${slug}`}
-                              className="text-accent hover:underline"
+                              className="text-link hover:underline"
                             >
                               {proj.name}
                             </Link>

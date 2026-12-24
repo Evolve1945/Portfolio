@@ -7,7 +7,7 @@ import { getProject } from "@/data/projects";
 
 const pill: Record<RncpPriority, string> = {
   prioritize: "border-signal/50 text-signal",
-  build: "border-accent/50 text-accent",
+  build: "border-accent/50 text-link",
   neglect: "border-border text-faint",
 };
 
@@ -52,7 +52,7 @@ export default async function RncpPage({
           {rncpBlocks.map((block) => (
             <section key={block.code}>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-border pb-2">
-                <span className="font-display text-2xl tracking-tight text-accent">
+                <span className="font-display text-2xl tracking-tight text-link">
                   {block.code}
                 </span>
                 <h2 className="font-display text-2xl tracking-tight">{block.title[l]}</h2>
@@ -76,7 +76,7 @@ export default async function RncpPage({
                               <Link
                                 key={slug}
                                 href={`/projects/${slug}`}
-                                className="text-accent hover:underline"
+                                className="text-link hover:underline"
                               >
                                 {proj.name}
                               </Link>

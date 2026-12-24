@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { Link } from "@/i18n/navigation";
 import { startSystemMap, type MapCopy } from "./system-map-engine";
 import css from "./system-map.module.css";
@@ -15,6 +15,23 @@ export interface SystemMapProps extends MapCopy {
   close: string;
   more: string;
 }
+
+type Point = [x: number, y: number, round?: boolean];
+/** An outline in fractions of the panel, its marked corners rounded. */
+function outline(points: Point[], rx: number, ry: number) {
+  const toward = ([ax, ay]: Point, [bx, by]: Point) =>
+    `${+(ax + Math.sign(bx - ax) * rx).toFixed(4)} ${+(ay + Math.sign(by - ay) * ry).toFixed(4)}`;
+  return `${points
+    .map((p, i) => {
+      const command = i ? "L" : "M";
+      if (!p[2]) return `${command}${p[0]} ${p[1]}`;
+      const before = points[(i + points.length - 1) % points.length], after = points[(i + 1) % points.length];
+      return `${command}${toward(p, before)}Q${p[0]} ${p[1]} ${toward(p, after)}`;
+    })
+    .join("")}Z`;
+}
+const WIDE = outline([[0.09, 0], [1, 0], [1, 1], [0.14, 1], [0.14, 0.82, true], [0, 0.82, true], [0, 0.56, true], [0.2, 0.56, true], [0.2, 0.34, true], [0.05, 0.34, true], [0.05, 0.16, true], [0.09, 0.16, true]], 0.022, 0.02);
+const NARROW = outline([[0, 0.035, true], [0.38, 0.035, true], [0.38, 0, true], [1, 0, true], [1, 1], [0, 1]], 0.035, 0.017);
 
 /** Ecosystem's 23 agents, and Mute's jammer in the role of its circuit breaker. */
 export function SystemMap(p: SystemMapProps) {
@@ -40,7 +57,12 @@ export function SystemMap(p: SystemMapProps) {
   }, [copy]);
 
   return (
-    <div ref={map} className={css.map}>
+    <div ref={map} className={css.map}
+      style={{ "--shape-wide": "url(#map-wide)", "--shape-narrow": "url(#map-narrow)" } as CSSProperties}>
+      <svg width="0" height="0" className="absolute" aria-hidden>
+        <clipPath id="map-wide" clipPathUnits="objectBoundingBox"><path d={WIDE} /></clipPath>
+        <clipPath id="map-narrow" clipPathUnits="objectBoundingBox"><path d={NARROW} /></clipPath>
+      </svg>
       <canvas data-part="canvas" aria-hidden />
       <p data-part="title" className={css.title}>{p.title}</p>
       <div className={css.nodes} role="group" aria-label={p.listLabel}>

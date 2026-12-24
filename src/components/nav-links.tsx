@@ -35,8 +35,8 @@ export function NavLinks() {
               aria-current={active ? "page" : undefined}
               className={`rounded-md border px-2.5 py-1 transition-colors ${
                 active
-                  ? "border-accent text-accent"
-                  : "border-border text-foreground hover:border-accent hover:text-accent"
+                  ? "border-accent text-link"
+                  : "border-border text-foreground hover:border-accent hover:text-link"
               }`}
             >
               {t(item.key)}

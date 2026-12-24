@@ -23,7 +23,7 @@ export function LocaleSwitch() {
           onClick={() => router.replace(pathname, { locale: l })}
           className={`px-2 py-1.5 uppercase tracking-wider transition-colors ${
             l === locale
-              ? "text-accent"
+              ? "text-link"
               : "text-faint hover:text-foreground"
           }`}
         >

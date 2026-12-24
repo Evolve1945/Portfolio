@@ -15,7 +15,7 @@ export function SiteHeader() {
           aria-label={site.name}
         >
           {site.initials}
-          <span className="text-accent">.</span>
+          <span className="text-link">.</span>
         </Link>
 
         <NavLinks />

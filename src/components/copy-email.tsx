@@ -110,9 +110,9 @@ export function CopyEmailCard({
           window.setTimeout(() => setCopied(false), 2000);
         });
       }}
-      className="group rounded-xl border border-border bg-surface p-5 transition-colors hover:border-foreground/30"
+      className="group rounded-xl border border-border bg-surface p-5 transition-colors hover:border-link"
     >
-      <span className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted transition-colors group-hover:text-foreground">
+      <span className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted transition-colors group-hover:text-link">
         {icon}
       </span>
       <p className="mt-3 font-medium">{label}</p>

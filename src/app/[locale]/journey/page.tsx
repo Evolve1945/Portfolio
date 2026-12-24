@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/page-header";
-import { Reveal } from "@/components/motion/reveal";
+import { ScrollTimeline } from "@/components/motion/scroll-timeline";
 import { projects } from "@/data/projects";
 import { complexityLabel, type Complexity } from "@/data/taxonomy";
 
@@ -37,37 +37,37 @@ export default async function JourneyPage({
     <>
       <PageHeader kicker={t("kicker")} title={t("title")} intro={t("intro")} />
 
-      <Reveal className="mx-auto max-w-3xl px-5 py-12">
-        <ol className="relative border-l border-border">
+      <div className="mx-auto max-w-3xl px-5 py-20">
+        <ScrollTimeline>
           {items.map((p) => (
-            <li key={p.slug} className="relative pb-9 pl-6 last:pb-0">
+            <li key={p.slug}>
               <span
-                className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-accent"
+                className="absolute -left-[7px] top-1 h-4 w-4 rounded-full border-4 border-background bg-link"
                 aria-hidden
               />
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-faint">{p.year}</span>
-                <span className="font-mono text-[0.65rem] uppercase tracking-wider text-accent">
+                <span className="font-mono text-lg text-foreground">{p.year}</span>
+                <span className="font-mono text-sm text-link">
                   {complexityLabel[p.complexity][l]}
                 </span>
               </div>
-              <h2 className="mt-1 font-display text-2xl tracking-tight">
+              <h2 className="mt-1 font-display text-3xl tracking-tight">
                 <Link
                   href={`/projects/${p.slug}`}
-                  className="transition-colors hover:text-accent"
+                  className="transition-colors hover:text-link"
                 >
                   {p.name}
                 </Link>
               </h2>
-              <p className="mt-1 text-muted">{p.tagline[l]}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                <span className="text-faint">{learnedLabel[l]}</span>
-                {p.learned[l]}
+              <p className="mt-2 text-lg">{p.tagline[l]}</p>
+              <p className="mt-3 leading-relaxed text-muted">
+                <b className="font-medium text-foreground">{learnedLabel[l]}</b>
+                {p.learned[l].join(" ")}
               </p>
             </li>
           ))}
-        </ol>
-      </Reveal>
+        </ScrollTimeline>
+      </div>
     </>
   );
 }

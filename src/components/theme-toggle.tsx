@@ -20,7 +20,7 @@ export function ThemeToggle() {
       aria-label={t("toggle")}
       title={t("toggle")}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted transition-colors hover:border-foreground/30 hover:text-foreground"
+      className="icon-button"
     >
       {/* Render a stable icon until mounted to avoid hydration mismatch. */}
       {mounted && isDark ? (

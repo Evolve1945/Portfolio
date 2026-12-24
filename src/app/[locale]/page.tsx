@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
+import { BackText } from "@/components/back-text";
 import { SystemMap } from "@/components/systems/system-map";
 import { agents } from "@/data/agents";
 import { byRecency, projects } from "@/data/projects";
@@ -97,6 +98,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {work.map((p) => (
             <li key={p.slug}>
               <Link href={`/projects/${p.slug}`}>
+                <span className={css.bars} aria-hidden>
+                  <i />
+                  <i />
+                  <i />
+                </span>
                 <h3>{p.name.replace(/ \(.*\)$/, "")}</h3>
                 <p>{p.tagline[l]}</p>
                 <span className={css.facts}>
@@ -104,14 +110,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <br />
                   {p.tags.slice(0, 3).join(", ")}
                 </span>
-                <i aria-hidden />
+                <i className={css.arrow} aria-hidden />
               </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className={`on-mauve ${css.section} ${css.skills}`}>
+      <section className={`on-mauve relative isolate ${css.section} ${css.skills}`}>
+        <BackText text={skillCategories.flatMap((c) => c.subskills.map((s) => short(s, l))).join(" ")} />
         <h2>{t("skillsTitle")}</h2>
         <p className={css.note}>{t("skillsNote")}</p>
         <div className={css.rows}>

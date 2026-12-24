@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
+import { PageBand } from "@/components/page-header";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getNotes, getNote, noteTitle } from "@/lib/notes";
@@ -34,10 +35,11 @@ export default async function NotePage({
   const { meta, content } = data;
 
   return (
-    <article className="mx-auto max-w-3xl px-5 py-12">
+    <article>
+      <PageBand words={meta.summary || meta.title} narrow>
       <Link
         href="/notes"
-        className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-foreground"
+        className="inline-flex items-center gap-1.5 text-sm line-link"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
         {l === "fr" ? "Toutes les notes" : "All notes"}
@@ -53,8 +55,10 @@ export default async function NotePage({
       </div>
 
       <h1 className="mt-3 font-display text-4xl tracking-tight">{meta.title}</h1>
+      </PageBand>
 
-      <div className="mt-8">
+      <div className="mx-auto max-w-3xl px-5 pb-16 pt-10">
+      <div>
         <Markdown>{content}</Markdown>
       </div>
 
@@ -66,7 +70,7 @@ export default async function NotePage({
               <li key={s}>
                 <Link
                   href={`/notes/${s}`}
-                  className="text-sm text-accent hover:underline"
+                  className="text-sm text-link hover:underline"
                 >
                   {noteTitle(s)}
                 </Link>
@@ -75,6 +79,7 @@ export default async function NotePage({
           </ul>
         </div>
       ) : null}
+      </div>
     </article>
   );
 }

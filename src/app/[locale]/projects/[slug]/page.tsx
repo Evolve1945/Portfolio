@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import { PageBand } from "@/components/page-header";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { projects, getProject } from "@/data/projects";
@@ -67,17 +68,18 @@ export default async function ProjectPage({
   ];
 
   return (
-    <article className="mx-auto max-w-3xl px-5 py-12">
+    <article>
+      <PageBand words={p.tagline[l]} narrow>
       <Link
         href="/projects"
-        className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-foreground"
+        className="inline-flex items-center gap-1.5 text-sm line-link"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
         {ui("backToProjects")}
       </Link>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <span className="rounded border border-border px-1.5 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider text-accent">
+        <span className="rounded border border-border px-1.5 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider text-link">
           {complexityLabel[p.complexity][l]}
         </span>
         <span className="font-mono text-[0.7rem] uppercase tracking-wider text-faint">
@@ -93,7 +95,7 @@ export default async function ProjectPage({
       <h1 className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">
         {p.name}
       </h1>
-      <p className="mt-3 text-lg leading-relaxed text-muted">{p.tagline[l]}</p>
+      <p className="mt-3 text-lg leading-relaxed">{p.tagline[l]}</p>
 
       {p.credit ? (
         <p className="mt-3 text-sm text-muted">
@@ -103,7 +105,7 @@ export default async function ProjectPage({
               href={p.credit.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-accent hover:underline"
+              className="inline-flex items-center gap-1 text-link hover:underline"
             >
               {p.credit.name}
               <ExternalLink className="h-3 w-3" aria-hidden />
@@ -113,6 +115,9 @@ export default async function ProjectPage({
           )}
         </p>
       ) : null}
+      </PageBand>
+
+      <div className="mx-auto max-w-3xl px-5 pb-16 pt-6">
 
       {p.metrics?.length ? (
         <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4">
@@ -139,7 +144,7 @@ export default async function ProjectPage({
 
       {p.value?.[l]?.length ? (
         <section className="mt-8 rounded-xl border border-accent/30 bg-surface p-5">
-          <h2 className="kicker text-accent">{sectionLabel.value[l]}</h2>
+          <h2 className="kicker text-link">{sectionLabel.value[l]}</h2>
           <ul className="mt-3 space-y-2.5">
             {p.value[l].map((point, i) => (
               <li key={i} className="flex gap-2.5 leading-relaxed">
@@ -284,6 +289,7 @@ export default async function ProjectPage({
           )}
         </div>
       ) : null}
+      </div>
     </article>
   );
 }

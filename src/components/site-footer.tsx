@@ -3,6 +3,7 @@ import { Mail, Check } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { site } from "@/data/site";
 import { GithubMark, LinkedinMark } from "./brand-icons";
+import { BackText } from "./back-text";
 import { CopyEmail } from "./copy-email";
 
 const FOOTER_LINKS = [
@@ -24,10 +25,11 @@ export function SiteFooter() {
   const year = 2026; // build-time constant; date APIs are unavailable in this sandbox
 
   return (
-    <footer className="on-plum">
+    <footer>
       {/* Contact CTA — shown on every page */}
-      <div className="border-b border-border">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-14 sm:flex-row sm:items-end sm:justify-between">
+      <div className="on-plum relative isolate overflow-hidden rounded-t-[1.75rem]">
+        <BackText text={home("status")} lines={2} />
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-16 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-2xl font-display text-3xl leading-tight tracking-tight sm:text-4xl">
             {home("status")}
           </p>
@@ -42,20 +44,21 @@ export function SiteFooter() {
         </div>
       </div>
 
+      <div className="on-deep">
       {/* Footer nav — makes every page (incl. Contact) reachable + crawlable. */}
-      <nav className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 px-5 pt-8 text-sm text-muted">
+      <nav className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 px-5 pt-9 text-muted">
         {FOOTER_LINKS.map((key) => (
           <Link
             key={key}
             href={`/${key}`}
-            className="transition-colors hover:text-foreground"
+            className="line-link py-1"
           >
             {nav(key)}
           </Link>
         ))}
         <Link
           href="/privacy"
-          className="transition-colors hover:text-foreground"
+          className="line-link py-1"
         >
           {t("privacy")}
         </Link>
@@ -75,7 +78,7 @@ export function SiteFooter() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border transition-colors hover:border-foreground/30 hover:text-foreground"
+            className="icon-button"
           >
             <GithubMark className="h-4 w-4" />
           </a>
@@ -84,7 +87,7 @@ export function SiteFooter() {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border transition-colors hover:border-foreground/30 hover:text-foreground"
+            className="icon-button"
           >
             <LinkedinMark className="h-4 w-4" />
           </a>
@@ -94,10 +97,11 @@ export function SiteFooter() {
             copiedLabel={ui("emailCopied")}
             ariaLabel={ui("emailMe")}
             icon={<Mail className="h-4 w-4" aria-hidden />}
-            copiedIcon={<Check className="h-4 w-4 text-signal" aria-hidden />}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border transition-colors hover:border-foreground/30 hover:text-foreground"
+            copiedIcon={<Check className="h-4 w-4" aria-hidden />}
+            className="icon-button"
           />
         </div>
+      </div>
       </div>
     </footer>
   );

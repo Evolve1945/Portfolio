@@ -1,0 +1,10 @@
+.timeline { position: relative; }
+.timeline::before, .timeline::after { content: ""; position: absolute; left: 0; top: 0.5rem; bottom: 0; width: 3px; border-radius: 3px; background: var(--border); }
+.timeline::after { background: var(--link); transform-origin: top; transform: scaleY(var(--drawn, 1)); }
+.timeline > li { position: relative; z-index: 1; padding: 0 0 2.75rem 2.25rem; }
+.timeline > li:last-child { padding-bottom: 0; }
+
+/* room to scroll between two points, so that they really come one at a time */
+.timeline[data-live] > li:not(:last-child) { padding-bottom: 34svh; }
+.timeline[data-live] > li > * { opacity: 0; transform: translateY(1.5rem); transition: opacity 0.4s, transform 0.5s cubic-bezier(0.2, 0.75, 0.15, 1); }
+.timeline[data-live] > li:is([data-shown], :focus-within) > * { opacity: 1; transform: none; }

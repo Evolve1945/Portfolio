@@ -52,7 +52,7 @@ export default async function NotesPage({
               className="rounded-xl border border-border bg-surface p-5"
             >
               <div className="flex items-baseline gap-2">
-                <span className="font-mono text-xs text-accent">
+                <span className="font-mono text-xs text-link">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h2 className="font-display text-lg tracking-tight">
@@ -109,7 +109,7 @@ export default async function NotesPage({
                     <Link
                       key={note.slug}
                       href={`/notes/${note.slug}`}
-                      className="group min-w-0 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-foreground/30"
+                      className="group min-w-0 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-link"
                     >
                       <h3 className="break-words font-display text-lg tracking-tight">
                         {note.title}

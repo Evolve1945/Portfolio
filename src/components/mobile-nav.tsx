@@ -45,7 +45,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:border-accent hover:text-accent"
+        className="icon-button"
       >
         {open ? (
           <X className="h-4 w-4" aria-hidden />
@@ -77,7 +77,7 @@ export function MobileNav() {
                       aria-current={active ? "page" : undefined}
                       onClick={() => setOpen(false)}
                       className={`flex items-center justify-between border-b border-border/60 py-3.5 text-base transition-colors last:border-0 ${
-                        active ? "text-accent" : "text-foreground hover:text-accent"
+                        active ? "text-link" : "text-foreground hover:text-link"
                       }`}
                     >
                       {t(item.key)}

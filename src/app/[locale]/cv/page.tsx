@@ -162,7 +162,7 @@ export default async function CvPage({
                   <li key={p.slug}>
                     <Link
                       href={`/projects/${p.slug}`}
-                      className="text-sm font-medium text-accent hover:underline"
+                      className="text-sm font-medium text-link hover:underline"
                     >
                       {p.name}
                     </Link>

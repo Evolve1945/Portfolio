@@ -145,7 +145,7 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
     g.font = `600 ${size}px ${FONT}`;
     const w = g.measureText(a.name).width + 18, left = x + 26 + w > width - 8 ? x - 26 - w : x + 26;
     g.fillStyle = background;
-    g.fillRect(left, y - size * 0.95, w * progress, size * 1.9);
+    g.beginPath(); g.roundRect(left, y - size * 0.95, w * progress, size * 1.9, 6); g.fill();
     if (progress > 0.6) { g.fillStyle = NIGHT; g.fillText(a.name, left + 9, y + 1); }
   };
   const drawLinks = (cut: boolean[]) => {
@@ -208,7 +208,7 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
     for (const s of signals) {
       const [ax, ay] = at(agents[s.from]), [bx, by] = at(agents[s.to]), half = s.bad ? 5.5 : 3.5;
       g.fillStyle = s.bad ? CORAL : BRASS;
-      g.fillRect(ax + (bx - ax) * s.t - half, ay + (by - ay) * s.t - half, 2 * half, 2 * half);
+      g.beginPath(); g.roundRect(ax + (bx - ax) * s.t - half, ay + (by - ay) * s.t - half, 2 * half, 2 * half, half * 0.45); g.fill();
     }
     g.textBaseline = "middle";
     agents.forEach((a, i) => drawAgent(a, i, cut[i]));
