@@ -25,10 +25,10 @@
 .section { padding: clamp(64px, 11vh, 130px) var(--m) 0; }
 .note { max-width: 36em; margin-top: 0.7em; color: var(--muted); }
 .work { margin: clamp(28px, 4vw, 56px) calc(var(--m) * -1) 0; border-bottom: 1px solid var(--border); }
-.work li { --c: var(--plum); --i: var(--bone); --a: 25.5%; --b: 28.5%; --d: 26.5%; position: relative; isolation: isolate; border-top: 1px solid var(--border); transition: opacity 0.3s; }
-.work li:nth-child(4n + 2) { --c: var(--mauve); --i: var(--night); --a: 28.5%; --b: 26%; --d: 29.5%; }
-.work li:nth-child(4n + 3) { --c: var(--foreground); --i: var(--background); --a: 26%; --b: 29.5%; --d: 28%; }
-.work li:nth-child(4n + 4) { --c: var(--brass); --i: var(--night); --a: 29.5%; --b: 27.5%; --d: 25.5%; }
+.work li { --c: var(--work-1); --i: var(--foreground); --a: 25.5%; --b: 28.5%; --d: 26.5%; position: relative; isolation: isolate; border-top: 1px solid var(--border); transition: opacity 0.3s; }
+.work li:nth-child(4n + 2) { --c: var(--work-2); --i: var(--work-ink); --a: 28.5%; --b: 26%; --d: 29.5%; }
+.work li:nth-child(4n + 3) { --c: var(--work-3); --i: var(--work-3-ink); --a: 26%; --b: 29.5%; --d: 28%; }
+.work li:nth-child(4n + 4) { --c: var(--work-4); --i: var(--work-ink); --a: 29.5%; --b: 27.5%; --d: 25.5%; }
 .bars { position: absolute; inset: 0; z-index: -1; display: flex; flex-direction: column; }
 .bars i { flex: 1; background: var(--c); border-radius: 0 0.9rem 0.9rem 0; margin-top: -1px; transition: width 0.62s var(--ease), border-radius 0.62s; }
 .bars i:nth-child(1) { width: var(--a); }
@@ -59,7 +59,7 @@
 .home .rows h3 { font-size: 1.4em; }
 .rows p { font-size: 1.12em; }
 .rows p + p { font-size: 1em; }
-.rows b { font-weight: 600; text-decoration: underline; text-decoration-color: var(--plum); text-decoration-thickness: 4px; text-underline-offset: 0.25em; }
+.rows b { font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 4px; text-underline-offset: 0.25em; }
 .more { display: inline-block; margin-top: 1em; font-weight: 500; text-decoration: underline; text-underline-offset: 0.22em; }
 
 @media (max-width: 900px) {

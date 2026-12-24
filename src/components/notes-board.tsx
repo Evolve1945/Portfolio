@@ -37,7 +37,7 @@ export function NotesBoard({
 }: {
   cards: NoteCard[];
   tabs: { type: NoteType; name: string }[];
-  labels: { title: string; all: string; hint?: string };
+  labels: { title: string; all: string };
 }) {
   const [type, setType] = useState<NoteType | null>(null);
   const section = useRef<HTMLElement>(null);
@@ -62,7 +62,6 @@ export function NotesBoard({
       <h2 id="notes-board-title" className="font-display text-3xl tracking-tight">
         {labels.title}
       </h2>
-      {labels.hint ? <p className="mt-2 text-sm text-muted">{labels.hint}</p> : null}
       <div className={css.tabs} role="group" aria-labelledby="notes-board-title">
         {all.map((tab) => {
           const Icon = tab.type ? icons[tab.type] : null;
@@ -94,13 +93,20 @@ export function NotesBoard({
                   className={shot ? `${css.cover} ${css.screenshot}` : css.cover}
                   style={{ "--lift": card.cover.lift } as CSSProperties}
                 >
-                  <Image
-                    src={card.cover.src}
-                    alt=""
-                    width={shot ? 1200 : 800}
-                    height={shot ? 635 : 416}
-                    sizes="(min-width: 768px) 700px, 130vw"
-                  />
+                  {(shot ? [card.cover.src] : [card.cover.src, card.cover.src.replace("/notes/", "/notes/light/")]).map(
+                    (src, i, both) => (
+                      <Image
+                        key={src}
+                        src={src}
+                        alt=""
+                        // A drawn cover has one picture per theme; the hidden one is not downloaded.
+                        className={both.length < 2 ? undefined : i ? "dark:hidden" : "hidden dark:block"}
+                        width={shot ? 1200 : 800}
+                        height={shot ? 635 : 416}
+                        sizes="(min-width: 768px) 700px, 130vw"
+                      />
+                    ),
+                  )}
                 </div>
                 <div className={css.text}>
                   <h3>

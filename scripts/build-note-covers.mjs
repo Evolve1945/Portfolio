@@ -1,10 +1,12 @@
 // Draws the covers of the notes page: one isometric scene per type of note, four variations
-// each, in the flat colours of the site. Run: node scripts/build-note-covers.mjs
+// each and one set per theme, in the flat colours of the site. Run: node scripts/build-note-covers.mjs
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const W = 800;
 const H = 416;
-const C = { deep: "#14021e", night: "#250536", card: "#3f2050", plum: "#5b366c", rose: "#8a6c87", mauve: "#b79db3", bone: "#efe3ea", brass: "#e0bd86", brassDark: "#a5834f", brassMid: "#c4a06a" };
+const DARK = { deep: "#3f3063", night: "#4b3b76", card: "#62509c", plum: "#7360b8", rose: "#a08fd0", mauve: "#cdc0e6", bone: "#f5f2f9", brass: "#e6c48f", brassDark: "#b08d57", brassMid: "#cba870" };
+const LIGHT = { deep: "#f1edf7", night: "#dfd6ee", card: "#b5a4d6", plum: "#cbbde6", rose: "#9f8bc8", mauve: "#e6def3", bone: "#ffffff", brass: "#7a4fc0", brassDark: "#4f2f86", brassMid: "#643da5" };
+let C = DARK;
 const VARIANTS = 4;
 
 function random(seed) {
@@ -38,7 +40,7 @@ function board(bg, scale, ox = W / 2, oy = 60) {
   return api;
 }
 
-const BRASS = [C.brass, C.brassDark, C.brassMid];
+const brass = () => [C.brass, C.brassDark, C.brassMid];
 const grid = (n, fn) => {
   for (let s = 0; s <= 2 * (n - 1); s++) for (let x = Math.max(0, s - n + 1); x <= Math.min(s, n - 1); x++) fn(x, s - x);
 };
@@ -55,7 +57,7 @@ const scenes = {
       if (Math.abs(x - hub[0]) + Math.abs(y - hub[1]) <= 4) b.line([[x + 0.5, y + 0.5], [hub[0] + 0.5, y + 0.5], [hub[0] + 0.5, hub[1] + 0.5]], C.rose, 2.5);
     }
     grid(9, (x, y) => {
-      if (x === hub[0] && y === hub[1]) b.box(x + 0.14, y + 0.14, 0.72, 0.72, 0.85, BRASS);
+      if (x === hub[0] && y === hub[1]) b.box(x + 0.14, y + 0.14, 0.72, 0.72, 0.85, brass());
       else if (on.has(`${x},${y}`)) b.box(x + 0.22, y + 0.22, 0.56, 0.56, 0.32, x + y > 8 ? [C.mauve, C.plum, C.rose] : [C.plum, C.night, C.card]);
     });
     return b.svg();
@@ -70,7 +72,7 @@ const scenes = {
       const py = y * 1.35 - 0.6;
       for (let i = 0; i < n; i++) b.box(px, py, 1.05, 1.05, 0.1, i % 2 ? [C.mauve, C.night, C.card] : [C.rose, C.night, C.card], i * 0.16);
       const z = n * 0.16;
-      if (x === pick[0] && y === pick[1]) b.box(px, py, 1.05, 1.05, 0.1, BRASS, z + 0.5);
+      if (x === pick[0] && y === pick[1]) b.box(px, py, 1.05, 1.05, 0.1, brass(), z + 0.5);
       else {
         b.box(px, py, 1.05, 1.05, 0.1, [C.bone, C.night, C.card], z);
         for (let i = 0; i < 4; i++) b.line([[px + 0.18, py + 0.24 + i * 0.19, z + 0.1], [px + 0.5 + r() * 0.38, py + 0.24 + i * 0.19, z + 0.1]], C.rose, 3);
@@ -94,7 +96,7 @@ const scenes = {
       b.flat(ex - 0.13, ey - 0.13, 0.26, 0.26, C.bone);
     }
     b.box(cx - 0.55, cy - 0.55, 1.1, 1.1, 0.8, [C.card, C.night, C.plum]);
-    b.box(cx - 0.3, cy - 0.3, 0.6, 0.6, 0.18, BRASS, 0.8);
+    b.box(cx - 0.3, cy - 0.3, 0.6, 0.6, 0.18, brass(), 0.8);
     return b.svg();
   },
   // Columns of different heights: what each model costs.
@@ -104,7 +106,7 @@ const scenes = {
     grid(7, (x, y) => {
       const h = 0.15 + (r() ** 2) * 2.1;
       const special = x === pick[0] && y === pick[1];
-      b.box(x + 0.1 - 0.5, y + 0.1 - 0.5, 0.8, 0.8, special ? 1.9 : h, special ? BRASS : h > 0.9 ? [C.bone, C.plum, C.rose] : [C.plum, C.night, C.card]);
+      b.box(x + 0.1 - 0.5, y + 0.1 - 0.5, 0.8, 0.8, special ? 1.9 : h, special ? brass() : h > 0.9 ? [C.bone, C.plum, C.rose] : [C.plum, C.night, C.card]);
     });
     return b.svg();
   },
@@ -154,7 +156,7 @@ const scenes = {
       b.flat(x + 0.12, y + 0.12, 0.76, 0.76, C.plum);
       if (!special && r() < 0.28) return;
       const z = special ? 0.85 : 0;
-      const col = special ? BRASS : r() < 0.4 ? [C.bone, C.rose, C.mauve] : [C.plum, C.night, C.card];
+      const col = special ? brass() : r() < 0.4 ? [C.bone, C.rose, C.mauve] : [C.plum, C.night, C.card];
       b.box(x + 0.12, y + 0.12, 0.76, 0.76, 0.5, col, z);
       b.box(x + 0.34, y + 0.34, 0.32, 0.32, 0.12, col, z + 0.5);
     });
@@ -180,13 +182,16 @@ const scenes = {
   },
 };
 
-const dir = new URL("../public/notes/", import.meta.url);
-mkdirSync(dir, { recursive: true });
 let bytes = 0;
-for (const [i, [type, draw]] of Object.entries(scenes).entries())
-  for (let v = 0; v < VARIANTS; v++) {
-    const svg = draw(v, random(i * 31 + v + 1));
-    bytes += svg.length;
-    writeFileSync(new URL(`${type}-${v + 1}.svg`, dir), svg);
-  }
-console.log(`${Object.keys(scenes).length * VARIANTS} covers, ${Math.round(bytes / 1024)} kB in total`);
+for (const [folder, colors] of [["../public/notes/", DARK], ["../public/notes/light/", LIGHT]]) {
+  C = colors;
+  const dir = new URL(folder, import.meta.url);
+  mkdirSync(dir, { recursive: true });
+  for (const [i, [type, draw]] of Object.entries(scenes).entries())
+    for (let v = 0; v < VARIANTS; v++) {
+      const svg = draw(v, random(i * 31 + v + 1));
+      bytes += svg.length;
+      writeFileSync(new URL(`${type}-${v + 1}.svg`, dir), svg);
+    }
+}
+console.log(`${Object.keys(scenes).length * VARIANTS * 2} covers, ${Math.round(bytes / 1024)} kB in total`);

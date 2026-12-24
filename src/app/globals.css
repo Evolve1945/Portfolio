@@ -4,111 +4,158 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ── Design tokens ───────────────────────────────────────────────────────
-   Eight flat colours. Night and bone trade places between the themes; plum and mauve
-   colour whole sections; brass marks what is active; coral is for errors only. */
+   Why these colours and proportions: design/research/2026-12-24-colour-identity-research.md
+   Light theme: ink on white paper, colour only for links, states and pale section tints.
+   Dark theme: a light violet, not near-black; warm colours only for signals and buttons. */
 :root {
-  --night: #250536;
-  --deep: #14021e; /* navigation bar */
-  --plum: #4f2a61;
-  --mauve: #b79db3;
-  --bone: #efe3ea;
-  --brass: #e0bd86;
-  --coral: #ea9d8a;
-
-  --background: var(--bone);
-  --surface: #f8f1f5;
-  --surface-2: #e2d0dc;
-  --foreground: var(--night);
-  --muted: #57326b;
-  --faint: #6d4a7d;
-  --border: #cbaec3;
-  --accent: var(--plum);
+  --ink: #17121f;
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f1edf6;
+  --foreground: var(--ink);
+  --muted: #403949;
+  --faint: #564e61;
+  --border: #d9d2e2;
+  --accent: #5b3b8c;
   --accent-fg: #ffffff;
-  /* Links only: a soft colour that is easy on the eyes, and an underline that makes the
-     difference. Titles, labels and badges stay neutral. */
-  --link: #7a2470;
-  --signal: #8a2f63;
-  --grid: rgba(37, 5, 54, 0.07);
+  /* Links only, always underlined. Titles, labels and badges stay neutral. */
+  --link: #55308a;
+  --signal: #55308a;
+  --grid: rgba(23, 18, 31, 0.05);
   /* Text at the back of the first screen. */
-  --back: #e4cfde;
+  --back: #f3f0f8;
+
+  /* The network on the home page draws itself with these. */
+  --map: #f1edf7;
+  --map-ink: #2a2038;
+  --map-under: #ffffff;
+  --map-signal: #7a4fc0;
+  --map-error: #b8402a;
+
+  /* Home: each project owns a colour. */
+  --work-1: #e4dbf1;
+  --work-2: #f1edf7;
+  --work-3: #17121f;
+  --work-4: #d5c8e8;
+  --work-ink: #17121f;
+  --work-3-ink: #ffffff;
+
+  --cover: #f1edf7;
+  --cover-line: #b9aacf;
+
   /* Digital-garden node colours, one per note group. */
-  --node-components: #4f2a61;
-  --node-integrations: #a35c86;
-  --node-guides: #9a640f;
-  --node-review: #c0452b;
+  --node-components: #5b3b8c;
+  --node-integrations: #9a5a8c;
+  --node-guides: #8a5a10;
+  --node-review: #b8402a;
 }
 
 .dark {
   --link: #f0c4a0;
-  --background: var(--night);
-  --surface: #330f48;
-  --surface-2: #42195a;
-  --foreground: var(--bone);
-  --muted: #d0b3cb;
-  --faint: #b893b4;
-  --border: #5b3069;
-  --accent: var(--brass);
-  --accent-fg: var(--night);
+  --background: #3f3063;
+  --surface: #4b3b76;
+  --surface-2: #594889;
+  --foreground: #f5f2f9;
+  --muted: #ded5f0;
+  --faint: #d0c5e6;
+  --border: #7562ab;
+  --accent: #e6c48f;
+  --accent-fg: #271c42;
   --signal: var(--link);
-  --grid: rgba(239, 227, 234, 0.07);
-  --back: #331241;
-  --node-components: #e0bd86;
-  --node-integrations: #b79db3;
-  --node-guides: #efe3ea;
-  --node-review: #ea9d8a;
+  --grid: rgba(245, 242, 249, 0.06);
+  --back: #4a3a72;
+
+  --map: #62509c;
+  --map-ink: #f5f2f9;
+  --map-under: #271c42;
+  --map-signal: #e6c48f;
+  --map-error: #f0a593;
+
+  --work-1: #7360b8;
+  --work-2: #cdc0e6;
+  --work-3: #f5f2f9;
+  --work-4: #a999d0;
+  --work-ink: #271c42;
+  --work-3-ink: #271c42;
+
+  --cover: #62509c;
+  --cover-line: #cdc0e6;
+
+  --node-components: #e6c48f;
+  --node-integrations: #cdc0e6;
+  --node-guides: #f5f2f9;
+  --node-review: #f0a593;
 }
 
 /* A section, header or footer with its own colour: everything inside follows. */
 .on-mauve {
-  --link: var(--night);
-  --back: #ab90a7;
-  --background: var(--mauve);
-  --surface: #c6b0c2;
-  --foreground: var(--night);
-  --muted: #3a1249;
-  --faint: #431853;
-  --border: #8c7088;
-  --accent: var(--night);
-  --accent-fg: var(--bone);
+  --background: #f1edf7;
+  --surface: #ffffff;
+  --foreground: var(--ink);
+  --muted: #403949;
+  --faint: #564e61;
+  --border: #cfc4de;
+  --back: #e6dff0;
 }
-/* "paper" is the opposite of the page: bone on a dark page, night on a light one. */
+.dark .on-mauve {
+  --background: #cdc0e6;
+  --surface: #dbd1ee;
+  --foreground: #271c42;
+  --muted: #3c3058;
+  --faint: #45386a;
+  --border: #a695c8;
+  --back: #c0b1dd;
+  --link: #271c42;
+  --accent: #4d3a80;
+  --accent-fg: #ffffff;
+}
+/* The figures: a sheet of paper in both themes. */
 .on-paper {
-  --background: var(--night);
-  --foreground: var(--bone);
-  --muted: #d0b3cb;
-  --faint: #b893b4;
-  --border: #5b3069;
+  --background: #f8f6fb;
+  --foreground: var(--ink);
+  --muted: #403949;
+  --faint: #564e61;
+  --border: #d9d2e2;
 }
 .dark .on-paper {
-  --background: var(--bone);
-  --foreground: var(--night);
-  --muted: #57326b;
-  --faint: #6d4a7d;
-  --border: #cbaec3;
+  --background: #f5f2f9;
+  --foreground: #271c42;
+  --muted: #4a3e66;
+  --faint: #574a75;
 }
+/* Menu and page bottom: a line of ink above and below the paper. */
 .on-deep {
   --link: #f0c4a0;
-  --background: var(--deep);
-  --surface: #250536;
-  --foreground: var(--bone);
-  --muted: #d0b3cb;
-  --faint: #b893b4;
-  --border: #4a2458;
-  --accent: var(--brass);
-  --accent-fg: var(--night);
+  --background: #1c1626;
+  --surface: #2c2439;
+  --surface-2: #392f4a;
+  --foreground: #f5f2f9;
+  --muted: #d3cbdf;
+  --faint: #bdb3cc;
+  --border: #4a3f5e;
+  --accent: #e6c48f;
+  --accent-fg: #1c1626;
+}
+.dark .on-deep {
+  --background: #2f2450;
+  --surface: #3f3063;
+  --border: #62529a;
 }
 .on-plum {
+  --background: #f8f6fb;
+  --surface: #ffffff;
+  --border: #cfc4de;
+  --back: #eee9f5;
+}
+.dark .on-plum {
   --link: #f7d3b5;
   --signal: var(--link);
-  --back: #5a346d;
-  --background: var(--plum);
-  --surface: #5c3670;
-  --foreground: var(--bone);
-  --muted: #eadbe6;
-  --faint: #e3cfe0;
-  --border: #7d5a8e;
-  --accent: var(--brass);
-  --accent-fg: var(--night);
+  --back: #6e5caa;
+  --background: #62509c;
+  --surface: #6f5dab;
+  --muted: #e6def1;
+  --faint: #e6def4;
+  --border: #9583c6;
 }
 .on-mauve,
 .on-paper,
@@ -130,7 +177,7 @@
   --color-accent-fg: var(--accent-fg);
   --color-link: var(--link);
   --color-signal: var(--signal);
-  --color-night: var(--night);
+  --color-ink: var(--ink);
 
   --font-display: var(--font-fraunces);
   --font-sans: var(--font-plex-sans);
@@ -354,13 +401,13 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--over, var(--mauve));
+  background: var(--over, var(--work-4));
   clip-path: polygon(0 0, 0 0, 0 33%, 0 33%, 0 66%, 0 66%, 0 100%, 0 100%);
   transition: clip-path 0.34s cubic-bezier(0.2, 0.75, 0.15, 1);
 }
 .sweep:hover,
 .sweep:focus-visible {
-  color: var(--night);
+  color: var(--work-ink);
 }
 .sweep:hover::before,
 .sweep:focus-visible::before {

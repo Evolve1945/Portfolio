@@ -52,7 +52,11 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
 
   const css = getComputedStyle(document.documentElement);
   const color = (name: string) => css.getPropertyValue(name).trim();
-  const NIGHT = color("--night"), BONE = color("--bone"), BRASS = color("--brass"), CORAL = color("--coral");
+  let INK = "", UNDER = "", SIGNAL = "", ERROR = "";
+  const readColors = () => {
+    INK = color("--map-ink"); UNDER = color("--map-under"); SIGNAL = color("--map-signal"); ERROR = color("--map-error");
+  };
+  readColors();
   const FONT = `${css.getPropertyValue("--font-plex-mono").trim() || "monospace"}, monospace`;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const events = new AbortController();
@@ -130,7 +134,7 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
   const drawZone = () => { // a circle made of straight rows
     const r = range * jammer.open, row = Math.max(10, Math.round(range / 6));
     const cx = Math.round(jammer.x * width), cy = Math.round(jammer.y * floor);
-    g.fillStyle = BONE;
+    g.fillStyle = INK;
     g.beginPath();
     for (let y = -Math.ceil(r / row); y < r / row; y++) {
       const mid = (y + 0.5) * row, x = Math.round(Math.sqrt(Math.max(0, r * r - mid * mid)));
@@ -144,9 +148,9 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
     const w = g.measureText(a.name).width;
     const left = x + 14 + w > width - 10 ? x - 14 - w : x + 13;
     if (isCut(a)) { // a light plate keeps the dark name readable where it leaves the light zone
-      g.fillStyle = BONE;
+      g.fillStyle = INK;
       g.beginPath(); g.roundRect(left - 4, y - size * 0.8, w + 8, size * 1.6, 4); g.fill();
-      g.fillStyle = NIGHT;
+      g.fillStyle = UNDER;
     }
     g.fillText(a.name, left, y);
   };
@@ -156,7 +160,7 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
     const w = g.measureText(a.name).width + 18, left = x + 26 + w > width - 8 ? x - 26 - w : x + 26;
     g.fillStyle = background;
     g.beginPath(); g.roundRect(left, y - size * 0.95, w * progress, size * 1.9, 6); g.fill();
-    if (progress > 0.6) { g.fillStyle = NIGHT; g.fillText(a.name, left + 9, y + 1); }
+    if (progress > 0.6) { g.fillStyle = UNDER; g.fillText(a.name, left + 9, y + 1); }
   };
   const drawLinks = (cut: boolean[]) => {
     const max = reach();
@@ -165,7 +169,7 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
       const [ax, ay] = at(agents[i]), [bx, by] = at(agents[j]), d = Math.hypot(ax - bx, ay - by);
       if (d >= max) continue;
       const lit = [i, j].some((n) => n === hovered || n === selected), near = 1 - d / max;
-      g.strokeStyle = lit ? BRASS : BONE;
+      g.strokeStyle = lit ? SIGNAL : INK;
       g.lineWidth = lit ? 2 : 1.2;
       g.globalAlpha = lit ? 0.5 + 0.5 * near : near * 0.6;
       g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
@@ -179,23 +183,23 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
     const gap = Math.hypot(x - pointer.x, y - pointer.y), near = gap < 110 && hovered < 0;
     if (near && !cut) {
       g.globalAlpha = (1 - gap / 110) * 0.9;
-      g.strokeStyle = BONE; g.lineWidth = 1.2;
+      g.strokeStyle = INK; g.lineWidth = 1.2;
       g.beginPath(); g.moveTo(x, y); g.lineTo(pointer.x, pointer.y); g.stroke();
       g.globalAlpha = 1;
     }
     g.beginPath();
     if (cut) {
-      g.strokeStyle = NIGHT; g.lineWidth = 1.5; g.globalAlpha = 0.6;
+      g.strokeStyle = UNDER; g.lineWidth = 1.5; g.globalAlpha = 0.6;
       g.arc(x, y, 4, 0, Math.PI * 2); g.stroke();
       g.globalAlpha = 1;
     } else {
-      g.fillStyle = failing || shaken ? CORAL : BONE;
+      g.fillStyle = failing || shaken ? ERROR : INK;
       g.arc(x, y, (failing ? 9 + Math.sin(clock * 0.012) * 2 : shaken || near ? 5.5 : 4) + a.focus * 4, 0, Math.PI * 2);
       g.fill();
     }
     if (a.focus > 0.01) { // pointed at: the ring opens and turns; selected: it closes
       const r = 8 + a.focus * 11;
-      g.strokeStyle = cut ? NIGHT : BRASS; g.lineWidth = 3;
+      g.strokeStyle = cut ? UNDER : SIGNAL; g.lineWidth = 3;
       if (i === selected) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); }
       else for (let part = 0; part < 3; part++) {
         const from = spin + (part * Math.PI * 2) / 3;
@@ -204,7 +208,7 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
       return;
     }
     if (failing) return; // its name is drawn last, on a plate
-    g.fillStyle = inZone(a) ? NIGHT : BONE;
+    g.fillStyle = inZone(a) ? UNDER : INK;
     if (i === story.agent && story.step !== "talk") drawName(a, true);
     else if (near || (cut && story.placedAt !== null)) drawName(a, false);
   };
@@ -215,14 +219,14 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
     drawLinks(cut);
     for (const s of signals) {
       const [ax, ay] = at(agents[s.from]), [bx, by] = at(agents[s.to]), half = s.bad ? 5.5 : 3.5;
-      g.fillStyle = s.bad ? CORAL : BRASS;
+      g.fillStyle = s.bad ? ERROR : SIGNAL;
       g.beginPath(); g.roundRect(ax + (bx - ax) * s.t - half, ay + (by - ay) * s.t - half, 2 * half, 2 * half, half * 0.45); g.fill();
     }
     g.textBaseline = "middle";
     agents.forEach((a, i) => drawAgent(a, i, cut[i]));
-    if (story.step === "fail" && story.agent !== selected && story.agent !== hovered) drawPlate(agents[story.agent], CORAL, 1);
-    if (selected >= 0) drawPlate(agents[selected], BRASS, 1);
-    if (hovered >= 0 && hovered !== selected) drawPlate(agents[hovered], BRASS, Math.min(1, agents[hovered].focus));
+    if (story.step === "fail" && story.agent !== selected && story.agent !== hovered) drawPlate(agents[story.agent], ERROR, 1);
+    if (selected >= 0) drawPlate(agents[selected], SIGNAL, 1);
+    if (hovered >= 0 && hovered !== selected) drawPlate(agents[hovered], SIGNAL, Math.min(1, agents[hovered].focus));
   };
 
   /* ---------- movement ---------- */
@@ -441,11 +445,13 @@ export function startSystemMap(el: MapElements, copy: MapCopy): () => void {
   el.pause.textContent = running ? copy.pause : copy.play;
   el.map.dataset.ready = "";
 
+  const theme = new MutationObserver(() => { readColors(); if (!running) paint(); });
+  theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   const resize = new ResizeObserver(measure);
   resize.observe(el.map); resize.observe(el.caption);
   const sight = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; last = 0; });
   sight.observe(el.map);
   frame = requestAnimationFrame(loop);
 
-  return () => { cancelAnimationFrame(frame); events.abort(); resize.disconnect(); sight.disconnect(); };
+  return () => { cancelAnimationFrame(frame); events.abort(); resize.disconnect(); sight.disconnect(); theme.disconnect(); };
 }
