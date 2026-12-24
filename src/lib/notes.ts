@@ -13,7 +13,7 @@ export interface NoteMeta {
 }
 
 const dir = path.join(process.cwd(), "content", "notes");
-// Translations written by hand, apart from the synced folder. Most notes exist in English only.
+// French texts, apart from the synced folder. A note without one is shown in English, and says so.
 const frenchDir = path.join(process.cwd(), "content", "notes-fr");
 const indexPath = path.join(dir, "_index.json");
 
