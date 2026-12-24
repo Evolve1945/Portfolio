@@ -5,6 +5,9 @@ import type { Locale } from "@/i18n/routing";
 import { PageHeader } from "@/components/page-header";
 import { featuredProjects } from "@/data/projects";
 
+// The PDFs in public/ are out of date. Set to true once the new ones are in place.
+const showDownloads = false;
+
 // TODO: confirm exact dates with Rudolf.
 const cv: Record<
   Locale,
@@ -84,7 +87,8 @@ export default async function CvPage({
 
       <div className="mx-auto max-w-3xl px-5 py-12">
         {/* CV PDFs exported from the Word source (Business project). */}
-        <div className="flex flex-wrap items-center gap-3">
+        {showDownloads ? (
+        <div className="mb-10 flex flex-wrap items-center gap-3">
           {[
             { code: "FR", file: "/Rudolf-Krylov-CV-FR.pdf" },
             { code: "EN", file: "/Rudolf-Krylov-CV-EN.pdf" },
@@ -108,8 +112,9 @@ export default async function CvPage({
             );
           })}
         </div>
+        ) : null}
 
-        <div className="mt-10 grid gap-10 sm:grid-cols-2">
+        <div className="grid gap-10 sm:grid-cols-2">
           <div className="space-y-8">
             <section>
               <CvHeading>{c.educationTitle}</CvHeading>
