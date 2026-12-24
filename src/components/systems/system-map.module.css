@@ -5,6 +5,8 @@
 .title { position: absolute; right: clamp(16px, 2vw, 34px); top: clamp(14px, 2vh, 24px); font-family: var(--font-fraunces), serif; font-size: 1.35em; font-weight: 500; pointer-events: none; }
 .nodes { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 1; }
 .node { position: absolute; left: 0; top: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; cursor: pointer; }
+/* the agent someone points at stays on top: another one drifting over it must not take the click */
+.node:is(:hover, :focus-visible) { z-index: 1; }
 .jammer { position: absolute; left: 0; top: 0; z-index: 2; width: clamp(112px, 10.5vw, 180px); aspect-ratio: 400 / 229; background: url("/mute/jammer.webp") 0 0 / 1100% 100%; filter: brightness(1.35); touch-action: none; cursor: grab; }
 .jammer[data-held] { cursor: grabbing; }
 .caption { position: absolute; right: 0; bottom: 0; z-index: 3; width: 86%; padding: 14px clamp(16px, 2vw, 34px) 18px 26px; background: var(--plum); font-size: 0.94em; line-height: 1.48; cursor: auto; }
