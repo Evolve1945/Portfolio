@@ -1,10 +1,11 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
-import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/page-header";
 import { NodeField } from "@/components/systems/node-field";
 import { NotesGraph, groupColor } from "@/components/notes-graph";
+import { NotesBoard } from "@/components/notes-board";
 import { getNotes } from "@/lib/notes";
+import { getNoteCards, noteTypes, type NoteType } from "@/lib/note-cards";
 
 export default async function NotesPage({
   params,
@@ -98,37 +99,18 @@ export default async function NotesPage({
           </p>
         </div>
 
-        <div className="space-y-10">
-          {groups.map((g) => (
-            <section key={g}>
-              <h2 className="kicker mb-4">{g}</h2>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {notes
-                  .filter((note) => note.group === g)
-                  .map((note) => (
-                    <Link
-                      key={note.slug}
-                      href={`/notes/${note.slug}`}
-                      className="group min-w-0 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-link"
-                    >
-                      <h3 className="break-words font-display text-lg tracking-tight">
-                        {note.title}
-                      </h3>
-                      <p className="mt-2 break-words text-sm leading-relaxed text-muted">
-                        {note.summary}
-                      </p>
-                      {note.backlinks.length > 0 ? (
-                        <p className="kicker mt-3">
-                          {note.backlinks.length}{" "}
-                          {l === "fr" ? "rétroliens" : "backlinks"}
-                        </p>
-                      ) : null}
-                    </Link>
-                  ))}
-              </div>
-            </section>
-          ))}
-        </div>
+        <NotesBoard
+          cards={getNoteCards(notes, l)}
+          tabs={(Object.keys(noteTypes) as NoteType[]).map((type) => ({
+            type,
+            name: noteTypes[type][l],
+          }))}
+          labels={
+            l === "fr"
+              ? { title: "Toutes les notes", all: "Toutes" }
+              : { title: "All notes", all: "All" }
+          }
+        />
       </div>
     </>
   );

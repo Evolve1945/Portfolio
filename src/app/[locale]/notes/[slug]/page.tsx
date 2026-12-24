@@ -6,6 +6,7 @@ import { PageBand } from "@/components/page-header";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getNotes, getNote, noteTitle } from "@/lib/notes";
+import { getNoteCard, noteTypes } from "@/lib/note-cards";
 import { Markdown } from "@/components/markdown";
 
 export function generateStaticParams() {
@@ -33,10 +34,11 @@ export default async function NotePage({
   const data = getNote(slug);
   if (!data) notFound();
   const { meta, content } = data;
+  const card = getNoteCard(meta, l);
 
   return (
     <article>
-      <PageBand words={meta.summary || meta.title} narrow>
+      <PageBand words={card.summary || meta.title} narrow>
       <Link
         href="/notes"
         className="inline-flex items-center gap-1.5 text-sm line-link"
@@ -46,10 +48,10 @@ export default async function NotePage({
       </Link>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <span className="kicker">{meta.group}</span>
-        {meta.tags.map((tag) => (
+        <span className="kicker">{noteTypes[card.type][l]}</span>
+        {card.tags.map((tag) => (
           <span key={tag} className="font-mono text-[0.82rem] text-faint">
-            #{tag}
+            {tag}
           </span>
         ))}
       </div>

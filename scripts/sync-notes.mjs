@@ -176,6 +176,14 @@ console.log(`Published ${index.length} note(s):`);
 const byGroup = {};
 for (const n of index) (byGroup[n.group] = byGroup[n.group] || []).push(n.title);
 for (const [g, list] of Object.entries(byGroup)) console.log(`  [${g}] ${list.length}`);
+// The cards of the notes page have their own short text, written by hand.
+const cardsFile = new URL("../content/note-cards.json", import.meta.url);
+const { cards } = JSON.parse(readFileSync(cardsFile, "utf8"));
+const uncarded = index.filter((n) => !cards[n.slug]);
+if (uncarded.length) {
+  console.log(`\n${uncarded.length} note(s) without a card text in content/note-cards.json (a plain one is shown):`);
+  for (const n of uncarded) console.log(`  ! ${n.slug}`);
+}
 if (skipped.length) {
   console.log(`\nSkipped ${skipped.length} (review if any should be public):`);
   for (const s of skipped) console.log(`  ! ${s}`);

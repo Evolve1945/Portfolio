@@ -1,0 +1,739 @@
+{
+  "tags": {
+    "agents": {
+      "en": "Agents",
+      "fr": "Agents"
+    },
+    "network": {
+      "en": "Network",
+      "fr": "Réseau"
+    },
+    "api": {
+      "en": "API",
+      "fr": "API"
+    },
+    "orchestration": {
+      "en": "Orchestration",
+      "fr": "Orchestration"
+    },
+    "architecture": {
+      "en": "Architecture",
+      "fr": "Architecture"
+    },
+    "planning": {
+      "en": "Planning",
+      "fr": "Planification"
+    },
+    "tools": {
+      "en": "Tools",
+      "fr": "Outils"
+    },
+    "skills": {
+      "en": "Skills",
+      "fr": "Compétences"
+    },
+    "interface": {
+      "en": "Interface",
+      "fr": "Interface"
+    },
+    "pipelines": {
+      "en": "Pipelines",
+      "fr": "Pipelines"
+    },
+    "monitoring": {
+      "en": "Monitoring",
+      "fr": "Supervision"
+    },
+    "automation": {
+      "en": "Automation",
+      "fr": "Automatisation"
+    },
+    "memory": {
+      "en": "Memory",
+      "fr": "Mémoire"
+    },
+    "obsidian": {
+      "en": "Obsidian",
+      "fr": "Obsidian"
+    },
+    "rag": {
+      "en": "RAG",
+      "fr": "RAG"
+    },
+    "database": {
+      "en": "Database",
+      "fr": "Base de données"
+    },
+    "mcp": {
+      "en": "MCP",
+      "fr": "MCP"
+    },
+    "reliability": {
+      "en": "Reliability",
+      "fr": "Fiabilité"
+    },
+    "quality": {
+      "en": "Quality",
+      "fr": "Qualité"
+    },
+    "security": {
+      "en": "Security",
+      "fr": "Sécurité"
+    },
+    "docker": {
+      "en": "Docker",
+      "fr": "Docker"
+    },
+    "cost": {
+      "en": "Cost",
+      "fr": "Coût"
+    },
+    "windows": {
+      "en": "Windows",
+      "fr": "Windows"
+    },
+    "models": {
+      "en": "AI models",
+      "fr": "Modèles d'IA"
+    },
+    "research": {
+      "en": "Research",
+      "fr": "Recherche"
+    },
+    "local": {
+      "en": "Local",
+      "fr": "Local"
+    },
+    "design": {
+      "en": "Design",
+      "fr": "Design"
+    },
+    "accessibility": {
+      "en": "Accessibility",
+      "fr": "Accessibilité"
+    },
+    "review": {
+      "en": "Review",
+      "fr": "Revue"
+    },
+    "notifications": {
+      "en": "Notifications",
+      "fr": "Notifications"
+    },
+    "telegram": {
+      "en": "Telegram",
+      "fr": "Telegram"
+    },
+    "voice": {
+      "en": "Voice",
+      "fr": "Voix"
+    },
+    "discord": {
+      "en": "Discord",
+      "fr": "Discord"
+    },
+    "github": {
+      "en": "GitHub",
+      "fr": "GitHub"
+    },
+    "decisions": {
+      "en": "Decisions",
+      "fr": "Décisions"
+    },
+    "tests": {
+      "en": "Tests",
+      "fr": "Tests"
+    },
+    "python": {
+      "en": "Python",
+      "fr": "Python"
+    }
+  },
+  "cards": {
+    "agent-mesh": {
+      "type": "agents",
+      "tags": [
+        "agents",
+        "network"
+      ],
+      "en": "A network of specialised AI agents, each running as its own small server. Every task goes to the agent that suits it best, instead of one AI trying to do everything.",
+      "fr": "Un réseau d'agents IA spécialisés, chacun tournant comme son propre petit serveur. Chaque tâche va à l'agent le plus adapté, au lieu d'une seule IA qui essaie de tout faire.",
+      "image": "agent-mesh.png"
+    },
+    "http-agent-mesh": {
+      "type": "agents",
+      "tags": [
+        "agents",
+        "network",
+        "api"
+      ],
+      "en": "Each agent runs as a separate FastAPI process on its own port. They can be scaled, deployed and checked one by one, and one failing agent does not take the others down.",
+      "fr": "Chaque agent tourne dans un processus FastAPI séparé, sur son propre port. On peut les déployer et les vérifier un par un, et un agent en panne n'entraîne pas les autres.",
+      "image": "agent-mesh.png"
+    },
+    "orchestrator": {
+      "type": "agents",
+      "tags": [
+        "orchestration",
+        "agents"
+      ],
+      "en": "The central engine of the system. It receives each request, chooses the agent, sends the work, follows its progress and handles failures.",
+      "fr": "Le moteur central du système. Il reçoit chaque demande, choisit l'agent, envoie le travail, suit son avancement et gère les échecs."
+    },
+    "orchestration": {
+      "type": "agents",
+      "tags": [
+        "orchestration",
+        "architecture"
+      ],
+      "en": "How a big task is split, assigned and followed until the result comes back. The design borrows ideas from larger systems such as Amazon Bedrock Agents.",
+      "fr": "Comment une grosse tâche est découpée, attribuée et suivie jusqu'au résultat. La conception reprend des idées de systèmes plus grands, comme Amazon Bedrock Agents."
+    },
+    "planner": {
+      "type": "agents",
+      "tags": [
+        "planning",
+        "agents"
+      ],
+      "en": "Turns a vague goal into an ordered list of small steps before any work begins. Each step knows what it depends on, so everything runs in the right order.",
+      "fr": "Transforme un objectif vague en une liste ordonnée de petites étapes avant de commencer. Chaque étape connaît ses dépendances, donc tout s'exécute dans le bon ordre."
+    },
+    "tool-loop": {
+      "type": "agents",
+      "tags": [
+        "agents",
+        "tools"
+      ],
+      "en": "Lets an agent work in several steps: read a file, write code, run it, check the output and fix the errors. It turns a one-shot text generator into a problem solver.",
+      "fr": "Permet à un agent de travailler en plusieurs étapes : lire un fichier, écrire du code, l'exécuter, vérifier le résultat et corriger les erreurs. Un simple générateur de texte devient capable de résoudre un problème."
+    },
+    "agentic-os-modules": {
+      "type": "agents",
+      "tags": [
+        "architecture",
+        "agents"
+      ],
+      "en": "The index of 40 recommended modules built for the system. Each one is self-contained, tested, and switched off by default until it is connected.",
+      "fr": "L'index de 40 modules recommandés, construits pour le système. Chacun est autonome, testé et désactivé par défaut tant qu'il n'est pas branché."
+    },
+    "capability-graph": {
+      "type": "agents",
+      "tags": [
+        "planning",
+        "skills"
+      ],
+      "en": "A live map of what the system can do right now. It is checked before planning, so no task is planned around a tool that is not available.",
+      "fr": "Une carte en direct de ce que le système sait faire. Elle est consultée avant de planifier, pour ne jamais prévoir une tâche avec un outil indisponible."
+    },
+    "goal-surface-one-goal-loop": {
+      "type": "agents",
+      "tags": [
+        "planning",
+        "interface"
+      ],
+      "en": "You state a goal and never pick a mode. A planner chooses the right capability at each step and looks at the result until it can answer.",
+      "fr": "On donne un objectif, sans jamais choisir de mode. Un planificateur choisit la bonne capacité à chaque étape et observe le résultat jusqu'à pouvoir répondre."
+    },
+    "dag-pipeline-engine": {
+      "type": "agents",
+      "tags": [
+        "pipelines",
+        "orchestration"
+      ],
+      "en": "Runs workflows whose steps depend on each other. Independent steps run at the same time, and the steps after a failure are cancelled.",
+      "fr": "Exécute des enchaînements dont les étapes dépendent les unes des autres. Les étapes indépendantes tournent en même temps, et celles qui suivent un échec sont annulées."
+    },
+    "pipeline-manager": {
+      "type": "agents",
+      "tags": [
+        "pipelines",
+        "monitoring"
+      ],
+      "en": "Multi-stage workflows written as code, like CI/CD but for AI tasks. Stages can wait for a condition, run in parallel and roll back on failure.",
+      "fr": "Des enchaînements en plusieurs étapes écrits sous forme de code, comme du CI/CD pour des tâches d'IA. Les étapes peuvent attendre une condition, tourner en parallèle et revenir en arrière en cas d'échec."
+    },
+    "task-dependency-dag": {
+      "type": "agents",
+      "tags": [
+        "pipelines"
+      ],
+      "en": "How tasks wait for each other and pass their results along. When one task depends on another, it automatically receives its output.",
+      "fr": "Comment les tâches s'attendent et se transmettent leurs résultats. Quand une tâche dépend d'une autre, elle reçoit automatiquement son résultat."
+    },
+    "task-scheduler": {
+      "type": "agents",
+      "tags": [
+        "pipelines",
+        "automation"
+      ],
+      "en": "Starts recurring tasks and pipelines at set times, like cron. The ready-made jobs are all off by default and are switched on in one file.",
+      "fr": "Lance des tâches et des pipelines récurrents à heure fixe, comme cron. Les tâches prédéfinies sont toutes désactivées par défaut et s'activent dans un seul fichier."
+    },
+    "memory-layer": {
+      "type": "memory",
+      "tags": [
+        "memory",
+        "obsidian"
+      ],
+      "en": "After each task, the system writes a clear note that a person can read and edit. This memory survives between sessions and is checked before every write.",
+      "fr": "Après chaque tâche, le système écrit une note claire qu'une personne peut lire et modifier. Cette mémoire survit entre les sessions et chaque écriture est vérifiée.",
+      "image": "knowledge-graph.png",
+      "lift": "-8%"
+    },
+    "obsidian-vault": {
+      "type": "memory",
+      "tags": [
+        "memory",
+        "obsidian"
+      ],
+      "en": "The folder of Markdown notes that serves as the readable long-term memory. Documentation, session records and error logs live there as plain text.",
+      "fr": "Le dossier de notes Markdown qui sert de mémoire à long terme lisible. La documentation, les comptes rendus de session et les journaux d'erreurs y sont en texte simple.",
+      "image": "knowledge-graph.png",
+      "lift": "-8%"
+    },
+    "rag-pipeline": {
+      "type": "memory",
+      "tags": [
+        "rag",
+        "memory"
+      ],
+      "en": "Tasks, corrections, notes and code are stored so they can be searched by meaning. Agents look at their past before they act.",
+      "fr": "Les tâches, corrections, notes et le code sont stockés pour être retrouvés par le sens. Les agents consultent leur passé avant d'agir."
+    },
+    "chromadb": {
+      "type": "memory",
+      "tags": [
+        "rag",
+        "database"
+      ],
+      "en": "The local database behind the long-term memory. It finds past work with a similar meaning, not only the same words.",
+      "fr": "La base de données locale derrière la mémoire à long terme. Elle retrouve des travaux passés de sens proche, pas seulement les mêmes mots."
+    },
+    "mcp-server-obsidian": {
+      "type": "memory",
+      "tags": [
+        "mcp",
+        "obsidian"
+      ],
+      "en": "A small Python server that lets Claude read and write the notes directly. No more copying and pasting files into the chat.",
+      "fr": "Un petit serveur Python qui permet à Claude de lire et d'écrire les notes directement. Plus besoin de copier-coller des fichiers dans la conversation."
+    },
+    "session-to-vault": {
+      "type": "memory",
+      "tags": [
+        "automation",
+        "obsidian"
+      ],
+      "en": "Turns the transcript of a coding session into a clean note: the files changed, the tasks done and what was asked.",
+      "fr": "Transforme la transcription d'une session de code en une note claire : les fichiers modifiés, les tâches terminées et ce qui a été demandé."
+    },
+    "vault-sync-utility": {
+      "type": "memory",
+      "tags": [
+        "automation",
+        "obsidian"
+      ],
+      "en": "Compares the notes with the real code and corrects their status. A component that is already built no longer says \"planned\".",
+      "fr": "Compare les notes au code réel et corrige leur statut. Un composant déjà construit n'est plus marqué « prévu »."
+    },
+    "circuit-breaker": {
+      "type": "reliability",
+      "tags": [
+        "reliability",
+        "agents"
+      ],
+      "en": "After five failures in a row, an agent is paused instead of being called again and again. One test request then decides whether it can come back.",
+      "fr": "Après cinq échecs de suite, un agent est mis en pause au lieu d'être rappelé sans cesse. Une requête de test décide ensuite s'il peut revenir."
+    },
+    "watchdog": {
+      "type": "reliability",
+      "tags": [
+        "reliability",
+        "monitoring"
+      ],
+      "en": "A background process that checks that every service is alive. If one crashes, it restarts it and sends an alert.",
+      "fr": "Un processus en arrière-plan qui vérifie que chaque service est en vie. Si l'un tombe, il le relance et envoie une alerte."
+    },
+    "reliability-patterns": {
+      "type": "reliability",
+      "tags": [
+        "reliability",
+        "architecture"
+      ],
+      "en": "Known methods from distributed systems, applied here: retries with growing delays, isolation between agents, time limits and a queue for failed tasks.",
+      "fr": "Des méthodes connues des systèmes distribués, appliquées ici : nouvelles tentatives espacées, isolation entre agents, limites de temps et file pour les tâches échouées."
+    },
+    "durable-execution-eval-ratchet": {
+      "type": "reliability",
+      "tags": [
+        "reliability",
+        "quality"
+      ],
+      "en": "Long runs used to restart from zero after a rate limit. They can now resume, and a quality gate stops the system from learning from its own bad results.",
+      "fr": "Les longues exécutions repartaient de zéro après une limite d'utilisation. Elles peuvent maintenant reprendre, et un contrôle de qualité empêche le système d'apprendre de ses mauvais résultats."
+    },
+    "self-diagnose-engine": {
+      "type": "reliability",
+      "tags": [
+        "reliability",
+        "monitoring"
+      ],
+      "en": "When a service crashes, it reads the logs, recognises the type of error and writes a report with its severity and hints for a fix.",
+      "fr": "Quand un service tombe, il lit les journaux, reconnaît le type d'erreur et écrit un rapport avec sa gravité et des pistes de correction."
+    },
+    "observability": {
+      "type": "reliability",
+      "tags": [
+        "monitoring"
+      ],
+      "en": "Logs, traces and metrics for every task, agent and tool call. The goal is to see what happened and where, without guessing.",
+      "fr": "Journaux, traces et mesures pour chaque tâche, agent et appel d'outil. Le but est de voir ce qui s'est passé, et où, sans deviner."
+    },
+    "code-sandbox": {
+      "type": "reliability",
+      "tags": [
+        "security",
+        "docker"
+      ],
+      "en": "Code written by the AI runs in a sealed Docker container, with no internet and no access to personal files. The computer itself stays safe.",
+      "fr": "Le code écrit par l'IA s'exécute dans un conteneur Docker isolé, sans internet ni accès aux fichiers personnels. L'ordinateur reste protégé."
+    },
+    "safety-cost-floor": {
+      "type": "reliability",
+      "tags": [
+        "security",
+        "cost"
+      ],
+      "en": "Four simple guardrails to have in place before giving agents more freedom. Among other things, they prevent endless loops and unlimited spending.",
+      "fr": "Quatre garde-fous simples à mettre en place avant de donner plus de liberté aux agents. Ils évitent entre autres les boucles sans fin et les dépenses illimitées."
+    },
+    "startup-scripts": {
+      "type": "reliability",
+      "tags": [
+        "automation",
+        "windows"
+      ],
+      "en": "The PowerShell scripts that start the system for development or install it as a permanent Windows service, including the local AI model.",
+      "fr": "Les scripts PowerShell qui démarrent le système en développement ou l'installent comme service Windows permanent, y compris le modèle d'IA local."
+    },
+    "budget-guard": {
+      "type": "models",
+      "tags": [
+        "cost",
+        "security"
+      ],
+      "en": "Tracks the cost of every AI call and blocks new tasks once a daily, monthly or per-pipeline limit is reached. A warning arrives at 80%.",
+      "fr": "Suit le coût de chaque appel à l'IA et bloque les nouvelles tâches dès qu'une limite par jour, par mois ou par pipeline est atteinte. Un avertissement arrive à 80 %."
+    },
+    "multi-model-router": {
+      "type": "models",
+      "tags": [
+        "models",
+        "reliability"
+      ],
+      "en": "Every task tries Claude first. If it is unavailable, the router moves to GPT-4o, then Gemini, without the rest of the system noticing.",
+      "fr": "Chaque tâche essaie d'abord Claude. S'il est indisponible, le routeur passe à GPT-4o, puis à Gemini, sans que le reste du système s'en aperçoive."
+    },
+    "model-selection-guide": {
+      "type": "models",
+      "tags": [
+        "models",
+        "cost"
+      ],
+      "en": "Which Claude model to use for which task. Start with Sonnet, and move to Opus only when a mistake would affect everything that follows.",
+      "fr": "Quel modèle Claude utiliser pour quelle tâche. Commencer par Sonnet, et passer à Opus seulement quand une erreur toucherait tout le reste."
+    },
+    "token-optimization": {
+      "type": "models",
+      "tags": [
+        "cost",
+        "rag"
+      ],
+      "en": "Ways to send less text to the model without losing ability, such as caching the parts that repeat and retrieving only the useful passages.",
+      "fr": "Des façons d'envoyer moins de texte au modèle sans perdre en capacité, comme mettre en cache ce qui se répète et ne récupérer que les passages utiles."
+    },
+    "cost-memory-block": {
+      "type": "models",
+      "tags": [
+        "cost",
+        "memory"
+      ],
+      "en": "One model plans the change and a cheaper one writes it, which roughly halves the cost of coding tasks. Memory is also sorted and cleaned as facts change.",
+      "fr": "Un modèle prépare la modification et un autre, moins cher, l'écrit : le coût des tâches de code est à peu près divisé par deux. La mémoire est aussi triée et nettoyée quand les faits changent."
+    },
+    "anthropic-api": {
+      "type": "models",
+      "tags": [
+        "models",
+        "api"
+      ],
+      "en": "The connection to Claude, the main AI of the system. Haiku takes the quick jobs, Sonnet most tasks, and Opus the hardest decisions.",
+      "fr": "La connexion à Claude, l'IA principale du système. Haiku prend les travaux rapides, Sonnet la plupart des tâches et Opus les décisions les plus difficiles."
+    },
+    "openai-api": {
+      "type": "models",
+      "tags": [
+        "models",
+        "api"
+      ],
+      "en": "The first backup when Claude is limited. The same key also provides the embeddings used by the memory search.",
+      "fr": "Le premier secours quand Claude est limité. La même clé fournit aussi les embeddings utilisés par la recherche en mémoire."
+    },
+    "google-gemini-integration": {
+      "type": "models",
+      "tags": [
+        "models",
+        "api"
+      ],
+      "en": "The third choice, used only if Claude and GPT-4o are both unavailable. It keeps tasks moving when two providers fail.",
+      "fr": "Le troisième choix, utilisé seulement si Claude et GPT-4o sont tous deux indisponibles. Les tâches continuent même si deux fournisseurs tombent."
+    },
+    "perplexity-ai-sonar-pro": {
+      "type": "models",
+      "tags": [
+        "models",
+        "research"
+      ],
+      "en": "The model behind the research agent. It searches the web while it answers and gives its sources, which helps with recent subjects.",
+      "fr": "Le modèle derrière l'agent de recherche. Il cherche sur le web en répondant et donne ses sources, ce qui aide pour les sujets récents."
+    },
+    "qwen-local-llama-cpp": {
+      "type": "models",
+      "tags": [
+        "models",
+        "local"
+      ],
+      "en": "An AI model that runs on my own computer. It is free and private, and it handles large volumes of documents without sending them to the cloud.",
+      "fr": "Un modèle d'IA qui tourne sur mon propre ordinateur. Gratuit et privé, il traite de gros volumes de documents sans les envoyer dans le cloud."
+    },
+    "dashboard": {
+      "type": "interface",
+      "tags": [
+        "interface",
+        "monitoring"
+      ],
+      "en": "One place to see every agent, task and error in real time. The pages update by themselves, without refreshing.",
+      "fr": "Un seul endroit pour voir chaque agent, chaque tâche et chaque erreur en temps réel. Les pages se mettent à jour toutes seules.",
+      "image": "dashboard-home.png"
+    },
+    "dashboard-v2": {
+      "type": "interface",
+      "tags": [
+        "interface",
+        "design"
+      ],
+      "en": "The dashboard rewritten in plain language. The first version covered only 8 of about 34 views, so it was rebuilt until nothing was missing.",
+      "fr": "Le tableau de bord réécrit en langage simple. La première version ne couvrait que 8 vues sur environ 34 ; elle a été reconstruite jusqu'à ce que rien ne manque.",
+      "image": "trust-monitor-privacy.png"
+    },
+    "dashboard-design-system-factory-dark-cursor-light": {
+      "type": "interface",
+      "tags": [
+        "design",
+        "interface"
+      ],
+      "en": "The rules for the look of the dashboard: one dark theme, one light theme and a single set of variables. New screens reuse them and add no new colours.",
+      "fr": "Les règles visuelles du tableau de bord : un thème sombre, un thème clair et un seul jeu de variables. Les nouveaux écrans les réutilisent, sans ajouter de couleurs.",
+      "image": "dashboard-home.png"
+    },
+    "dashboard-architecture": {
+      "type": "interface",
+      "tags": [
+        "architecture",
+        "interface"
+      ],
+      "en": "The technical plan of the dashboard: its design principles, tools, colours and pages, all in one interface that stays live.",
+      "fr": "Le plan technique du tableau de bord : ses principes, ses outils, ses couleurs et ses pages, dans une seule interface toujours à jour."
+    },
+    "agent-command-center-fleet-view": {
+      "type": "interface",
+      "tags": [
+        "interface",
+        "agents"
+      ],
+      "en": "A board of every run at a glance: waiting, running, needing approval, done or failed. Each card shows its cost and its agent.",
+      "fr": "Un tableau de toutes les exécutions en un coup d'œil : en attente, en cours, à approuver, terminées ou échouées. Chaque carte montre son coût et son agent."
+    },
+    "accessibility-audit-claude-ecosystem-dashboard": {
+      "type": "interface",
+      "tags": [
+        "accessibility",
+        "review"
+      ],
+      "en": "A check of the dashboard against the WCAG 2.1 AA standard. It found 17 problems, 2 of them critical, and lists what was already right.",
+      "fr": "Une vérification du tableau de bord selon la norme WCAG 2.1 AA. Elle relève 17 problèmes, dont 2 critiques, et note ce qui était déjà correct."
+    },
+    "design-critique-claude-ecosystem-dashboard": {
+      "type": "interface",
+      "tags": [
+        "design",
+        "review"
+      ],
+      "en": "An honest review of my own dashboard, scored 6.2 out of 10. The look was coherent, but the menu had too many items that all looked the same.",
+      "fr": "Une critique honnête de mon propre tableau de bord, noté 6,2 sur 10. L'apparence était cohérente, mais le menu avait trop d'entrées qui se ressemblaient."
+    },
+    "telegram-integration": {
+      "type": "messages",
+      "tags": [
+        "notifications",
+        "telegram"
+      ],
+      "en": "The phone becomes a remote control. The system sends alerts and approval requests, and I can send commands back from anywhere.",
+      "fr": "Le téléphone devient une télécommande. Le système envoie des alertes et des demandes d'approbation, et je peux répondre par des commandes de n'importe où."
+    },
+    "voice-interface": {
+      "type": "messages",
+      "tags": [
+        "voice",
+        "telegram"
+      ],
+      "en": "Send a voice message on Telegram and it becomes a task. The system writes it down, runs it and can speak the answer back.",
+      "fr": "Un message vocal envoyé sur Telegram devient une tâche. Le système le transcrit, l'exécute et peut répondre à voix haute."
+    },
+    "notification-system": {
+      "type": "messages",
+      "tags": [
+        "notifications",
+        "telegram"
+      ],
+      "en": "Alerts for task events, cost warnings, crashes and approvals. Identical messages are held back for five minutes, so the phone is not flooded.",
+      "fr": "Des alertes pour les tâches, les coûts, les pannes et les approbations. Les messages identiques sont bloqués pendant cinq minutes pour ne pas inonder le téléphone."
+    },
+    "discord-bot": {
+      "type": "messages",
+      "tags": [
+        "discord",
+        "notifications"
+      ],
+      "en": "A two-way channel: notifications arrive on Discord, and tasks can be sent back from any device by naming the agent.",
+      "fr": "Un canal à double sens : les notifications arrivent sur Discord, et on peut envoyer des tâches depuis n'importe quel appareil en nommant l'agent."
+    },
+    "discord-integration": {
+      "type": "messages",
+      "tags": [
+        "discord",
+        "notifications"
+      ],
+      "en": "The first notification channel, before Telegram took over. It still sends alerts and approval requests and suits a team or a desktop.",
+      "fr": "Le premier canal de notification, avant que Telegram ne prenne le relais. Il envoie encore des alertes et des demandes d'approbation, et convient à une équipe ou à un ordinateur."
+    },
+    "skills-registry": {
+      "type": "tools",
+      "tags": [
+        "skills",
+        "automation"
+      ],
+      "en": "A package manager for what the system can do. New skills and connections are installed and switched on without restarting anything.",
+      "fr": "Un gestionnaire de paquets pour les capacités du système. De nouvelles compétences et connexions s'installent et s'activent sans rien redémarrer.",
+      "image": "agents-skills.png"
+    },
+    "skill-library": {
+      "type": "tools",
+      "tags": [
+        "skills",
+        "quality"
+      ],
+      "en": "When an agent solves a new problem well, the solution is saved for reuse. Quality is measured, so only the best ones stay.",
+      "fr": "Quand un agent résout bien un nouveau problème, la solution est gardée pour être réutilisée. La qualité est mesurée, donc seules les meilleures restent."
+    },
+    "skill-system-library-forge-injection": {
+      "type": "tools",
+      "tags": [
+        "skills",
+        "automation"
+      ],
+      "en": "A library of 500 skills in 29 categories, with an engine that improves them and adds the right one while an agent works.",
+      "fr": "Une bibliothèque de 500 compétences en 29 catégories, avec un moteur qui les améliore et ajoute la bonne pendant qu'un agent travaille."
+    },
+    "mcp-layer": {
+      "type": "tools",
+      "tags": [
+        "mcp",
+        "tools"
+      ],
+      "en": "MCP is a shared standard that connects Claude to outside tools and services. Each connection runs separately, with its own permissions.",
+      "fr": "MCP est un standard commun qui relie Claude à des outils et services externes. Chaque connexion tourne séparément, avec ses propres permissions."
+    },
+    "research-layer": {
+      "type": "tools",
+      "tags": [
+        "research",
+        "tools"
+      ],
+      "en": "Gives the agents access to the web: search, read, extract the useful parts and keep the findings in memory.",
+      "fr": "Donne aux agents l'accès au web : chercher, lire, extraire l'utile et garder les résultats en mémoire."
+    },
+    "github-integration": {
+      "type": "tools",
+      "tags": [
+        "github",
+        "security"
+      ],
+      "en": "GitHub does two jobs here: it protects the dashboard with a login, and it lets the coding agent commit and push its changes.",
+      "fr": "GitHub a deux rôles ici : il protège le tableau de bord par une connexion, et il permet à l'agent de code d'enregistrer et d'envoyer ses modifications."
+    },
+    "architecture-decision-records": {
+      "type": "quality",
+      "tags": [
+        "architecture",
+        "decisions"
+      ],
+      "en": "The reasons behind 13 technical choices, such as SQLite instead of PostgreSQL. Written down so that a later change does not break something by accident.",
+      "fr": "Les raisons derrière 13 choix techniques, comme SQLite plutôt que PostgreSQL. Elles sont écrites pour qu'un changement futur ne casse rien par accident."
+    },
+    "test-suite": {
+      "type": "quality",
+      "tags": [
+        "tests",
+        "quality"
+      ],
+      "en": "The 283 automated tests that cover the core of the system at the time of the note: spending limits, pipelines, security and backup models.",
+      "fr": "Les 283 tests automatiques qui couvrent le cœur du système au moment de la note : limites de dépenses, pipelines, sécurité et modèles de secours."
+    },
+    "evaluation-loop": {
+      "type": "quality",
+      "tags": [
+        "quality",
+        "agents"
+      ],
+      "en": "Finishing a task does not mean the answer was good. Every result gets a score, and weak agents or prompts are flagged for improvement.",
+      "fr": "Terminer une tâche ne veut pas dire que la réponse était bonne. Chaque résultat reçoit une note, et les agents ou prompts faibles sont signalés."
+    },
+    "interop-quality": {
+      "type": "quality",
+      "tags": [
+        "quality",
+        "skills"
+      ],
+      "en": "A right answer can hide a bad path, such as the wrong tool or a loop. This grades each step, and also checks that new skills follow the open format.",
+      "fr": "Une bonne réponse peut cacher un mauvais chemin, comme le mauvais outil ou une boucle. Ici, chaque étape est notée, et les nouvelles compétences doivent suivre le format ouvert."
+    },
+    "schema-models": {
+      "type": "quality",
+      "tags": [
+        "quality",
+        "python"
+      ],
+      "en": "Data moving between modules is checked at every border with Pydantic. A missing field is caught where it is created, not deep inside an agent.",
+      "fr": "Les données qui passent d'un module à l'autre sont vérifiées à chaque frontière avec Pydantic. Un champ manquant est repéré à sa création, pas au fond d'un agent."
+    },
+    "orchestrator-comparison": {
+      "type": "quality",
+      "tags": [
+        "research",
+        "decisions"
+      ],
+      "en": "How my system compares with the leading multi-agent frameworks. I use it to find gaps, borrow good patterns and justify design choices.",
+      "fr": "Comment mon système se compare aux principaux frameworks multi-agents. Je m'en sers pour trouver les manques, reprendre de bonnes idées et justifier mes choix."
+    },
+    "inspiration-sources": {
+      "type": "quality",
+      "tags": [
+        "research",
+        "decisions"
+      ],
+      "en": "Features from the major AI platforms worth studying, with how each one works and which part of my system it could improve.",
+      "fr": "Des fonctions des grandes plateformes d'IA à étudier, avec leur fonctionnement et la partie de mon système qu'elles pourraient améliorer."
+    }
+  }
+}
