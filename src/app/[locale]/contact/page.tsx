@@ -80,7 +80,7 @@ export default async function ContactPage({
           <dl className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {looking[l].items.map((it) => (
               <div key={it.k}>
-                <dt className="font-mono text-[0.7rem] uppercase tracking-wider text-faint">
+                <dt className="font-mono text-[0.82rem] uppercase tracking-wider text-faint">
                   {it.k}
                 </dt>
                 <dd className="mt-0.5 text-sm leading-relaxed">{it.v}</dd>
@@ -110,7 +110,7 @@ export default async function ContactPage({
               {m.icon}
             </span>
             <p className="mt-3 font-medium">{m.label}</p>
-            <p className="mt-0.5 break-all font-mono text-xs text-muted">
+            <p className="mt-0.5 break-all font-mono text-[0.84rem] text-muted">
               {m.value}
             </p>
           </a>

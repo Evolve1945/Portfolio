@@ -116,7 +116,7 @@ export function CopyEmailCard({
         {icon}
       </span>
       <p className="mt-3 font-medium">{label}</p>
-      <p className="mt-0.5 break-all font-mono text-xs text-muted">
+      <p className="mt-0.5 break-all font-mono text-[0.84rem] text-muted">
         {copied ? copiedLabel : email}
       </p>
     </a>

@@ -79,14 +79,14 @@ export default async function ProjectPage({
       </Link>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <span className="rounded border border-border px-1.5 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider text-link">
+        <span className="rounded border border-border px-1.5 py-0.5 font-mono text-[0.8rem] uppercase tracking-wider text-link">
           {complexityLabel[p.complexity][l]}
         </span>
-        <span className="font-mono text-[0.7rem] uppercase tracking-wider text-faint">
+        <span className="font-mono text-[0.82rem] uppercase tracking-wider text-faint">
           {themeLabel[p.theme][l]}
         </span>
         {p.aiAssisted ? (
-          <span className="rounded border border-signal/40 px-1.5 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider text-signal">
+          <span className="rounded border border-signal/40 px-1.5 py-0.5 font-mono text-[0.8rem] uppercase tracking-wider text-signal">
             {ui("builtWithAi")}
           </span>
         ) : null}
@@ -188,7 +188,7 @@ export default async function ProjectPage({
           {p.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-border px-2.5 py-1 font-mono text-[0.7rem] text-muted"
+              className="rounded-full border border-border px-2.5 py-1 font-mono text-[0.82rem] text-muted"
             >
               {tag}
             </span>
@@ -212,7 +212,7 @@ export default async function ProjectPage({
               if (!code) return null;
               return (
                 <div key={ex.file}>
-                  <p className="mb-2 font-mono text-xs text-muted">{ex.label[l]}</p>
+                  <p className="mb-2 font-mono text-[0.84rem] text-muted">{ex.label[l]}</p>
                   <Markdown>{"```" + ex.lang + "\n" + code + "\n```"}</Markdown>
                 </div>
               );

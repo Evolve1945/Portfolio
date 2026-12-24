@@ -73,7 +73,7 @@ export default async function SkillsPage({
       </div>
 
       {/* Legend — spells out that the dots are a proficiency scale, not difficulty. */}
-      <div className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-5 text-[0.72rem]">
+      <div className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-5 text-[0.86rem]">
         <span className="font-mono uppercase tracking-wider text-faint">
           {l === "fr" ? "Niveau de maîtrise" : "Proficiency"}
         </span>
@@ -110,7 +110,7 @@ export default async function SkillsPage({
                     <span className="text-sm">{s.name[l]}</span>
                     <Pips level={s.level} label={levelLabel[s.level][l]} />
                   </div>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.72rem]">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.86rem]">
                     <span className="font-mono uppercase tracking-wider text-faint">
                       {levelLabel[s.level][l]}
                     </span>

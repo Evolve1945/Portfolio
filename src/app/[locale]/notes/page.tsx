@@ -52,7 +52,7 @@ export default async function NotesPage({
               className="rounded-xl border border-border bg-surface p-5"
             >
               <div className="flex items-baseline gap-2">
-                <span className="font-mono text-xs text-link">
+                <span className="font-mono text-[0.84rem] text-link">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h2 className="font-display text-lg tracking-tight">
@@ -80,7 +80,7 @@ export default async function NotesPage({
               .map((g) => (
                 <span
                   key={g}
-                  className="inline-flex items-center gap-1.5 text-[0.7rem] text-muted"
+                  className="inline-flex items-center gap-1.5 text-[0.82rem] text-muted"
                 >
                   <span
                     className="h-2 w-2 rounded-full"
@@ -91,7 +91,7 @@ export default async function NotesPage({
                 </span>
               ))}
           </div>
-          <p className="mt-2 text-center text-xs leading-relaxed text-faint">
+          <p className="mt-2 text-center text-[0.84rem] leading-relaxed text-faint">
             {l === "fr"
               ? "Survolez un point : les notes reliées se figent pour que vous puissiez les lire · cliquez pour en ouvrir une"
               : "Hover a node: the connected notes settle so you can read them · click to open one"}

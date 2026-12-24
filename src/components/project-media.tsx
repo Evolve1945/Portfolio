@@ -92,7 +92,7 @@ export function ProjectMedia({
                   preload="metadata"
                   className="aspect-video w-full bg-surface-2 object-cover"
                 />
-                <figcaption className="px-4 py-2 text-xs text-faint">
+                <figcaption className="px-4 py-2 text-[0.84rem] text-faint">
                   {m.alt[locale]}
                 </figcaption>
               </figure>
@@ -128,11 +128,11 @@ export function ProjectMedia({
                     className="w-full transition-opacity group-hover:opacity-90"
                   />
                 )}
-                <span className="pointer-events-none absolute right-2 top-2 rounded-md bg-background/70 px-2 py-1 text-[0.65rem] text-muted opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+                <span className="pointer-events-none absolute right-2 top-2 rounded-md bg-background/70 px-2 py-1 text-[0.8rem] text-muted opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
                   {zoomLabel}
                 </span>
               </button>
-              <figcaption className="px-4 py-2 text-xs text-faint">
+              <figcaption className="px-4 py-2 text-[0.84rem] text-faint">
                 {m.alt[locale]}
               </figcaption>
             </figure>
@@ -151,10 +151,10 @@ export function ProjectMedia({
           className="fixed inset-0 z-[70] flex flex-col bg-background/95 backdrop-blur"
         >
           <div className="flex items-center justify-between gap-3 px-4 py-3">
-            <span className="font-mono text-xs text-faint">
+            <span className="font-mono text-[0.84rem] text-faint">
               {open + 1} / {images.length}
             </span>
-            <span className="hidden font-mono text-[0.7rem] text-faint sm:inline">
+            <span className="hidden font-mono text-[0.82rem] text-faint sm:inline">
               {zoomed ? zoomFitHint : zoomInHint}
             </span>
             <button

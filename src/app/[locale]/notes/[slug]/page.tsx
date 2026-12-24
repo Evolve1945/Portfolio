@@ -48,7 +48,7 @@ export default async function NotePage({
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <span className="kicker">{meta.group}</span>
         {meta.tags.map((tag) => (
-          <span key={tag} className="font-mono text-[0.7rem] text-faint">
+          <span key={tag} className="font-mono text-[0.82rem] text-faint">
             #{tag}
           </span>
         ))}

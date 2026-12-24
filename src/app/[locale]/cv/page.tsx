@@ -142,7 +142,7 @@ export default async function CvPage({
                 {coreSkills.map((s) => (
                   <span
                     key={s}
-                    className="rounded-full border border-border px-2.5 py-1 font-mono text-[0.72rem] text-muted"
+                    className="rounded-full border border-border px-2.5 py-1 font-mono text-[0.86rem] text-muted"
                   >
                     {s}
                   </span>

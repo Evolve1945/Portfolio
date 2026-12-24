@@ -112,7 +112,7 @@ export default async function AboutPage({
             <dl className="mt-4 space-y-4">
               {facts[l].map((f) => (
                 <div key={f.k}>
-                  <dt className="font-mono text-[0.7rem] uppercase tracking-wider text-faint">
+                  <dt className="font-mono text-[0.82rem] uppercase tracking-wider text-faint">
                     {f.k}
                   </dt>
                   <dd className="mt-1 text-sm leading-relaxed">{f.v}</dd>

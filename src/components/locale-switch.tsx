@@ -11,7 +11,7 @@ export function LocaleSwitch() {
 
   return (
     <div
-      className="flex items-center overflow-hidden rounded-md border border-border font-mono text-xs"
+      className="flex items-center overflow-hidden rounded-md border border-border font-mono text-[0.84rem]"
       role="group"
       aria-label="Language"
     >

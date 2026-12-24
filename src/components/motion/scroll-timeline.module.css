@@ -5,6 +5,6 @@
 .timeline > li:last-child { padding-bottom: 0; }
 
 /* room to scroll between two points, so that they really come one at a time */
-.timeline[data-live] > li:not(:last-child) { padding-bottom: 34svh; }
+.timeline[data-live] > li:not(:last-child) { padding-bottom: 17svh; }
 .timeline[data-live] > li > * { opacity: 0; transform: translateY(1.5rem); transition: opacity 0.4s, transform 0.5s cubic-bezier(0.2, 0.75, 0.15, 1); }
 .timeline[data-live] > li:is([data-shown], :focus-within) > * { opacity: 1; transform: none; }

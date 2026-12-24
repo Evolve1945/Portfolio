@@ -37,7 +37,7 @@ export default async function RncpPage({
           </div>
           <div className="flex flex-wrap gap-3">
             {(["prioritize", "build", "neglect"] as RncpPriority[]).map((p) => (
-              <span key={p} className="inline-flex items-center gap-1.5 text-xs text-muted">
+              <span key={p} className="inline-flex items-center gap-1.5 text-[0.84rem] text-muted">
                 <span
                   className={`h-2 w-2 rounded-full ${p === "prioritize" ? "bg-signal" : p === "build" ? "bg-accent" : "bg-faint"}`}
                   aria-hidden
@@ -67,7 +67,7 @@ export default async function RncpPage({
                     <div className="flex-1">
                       <p className="text-sm leading-relaxed">{c.text[l]}</p>
                       {c.evidence?.length ? (
-                        <p className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-faint">
+                        <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[0.84rem] text-faint">
                           {ui("evidence")}:
                           {c.evidence.map((slug) => {
                             const proj = getProject(slug);
@@ -86,7 +86,7 @@ export default async function RncpPage({
                       ) : null}
                     </div>
                     <span
-                      className={`shrink-0 self-start rounded-full border px-2.5 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider ${pill[c.priority]}`}
+                      className={`shrink-0 self-start rounded-full border px-2.5 py-0.5 font-mono text-[0.8rem] uppercase tracking-wider ${pill[c.priority]}`}
                     >
                       {priorityLabel[c.priority][l]}
                     </span>
