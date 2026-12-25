@@ -1,0 +1,5 @@
+[
+{"n": 1, "name": "Plum", "dark": {"field": "#35183f", "on": "#f3eaf1", "bg": "#150a1a", "ink": "#f3eaf1", "mut": "#b8a3ba", "acc": "#cf9fb4", "back": "#251330"}, "light": {"field": "#ddd0de", "on": "#1d0c25", "bg": "#35183f", "ink": "#f5ecf4", "mut": "#c8b3cb", "acc": "#cf9fb4", "back": "#43234e"}},
+{"n": 2, "name": "Wine", "dark": {"field": "#40152f", "on": "#f5eaee", "bg": "#190810", "ink": "#f5eaee", "mut": "#bfa2ad", "acc": "#d59fae", "back": "#331222"}, "light": {"field": "#e3d0d7", "on": "#260a18", "bg": "#40152f", "ink": "#f8edf1", "mut": "#d0b2bd", "acc": "#d59fae", "back": "#572842"}},
+{"n": 3, "name": "Ink violet", "dark": {"field": "#261a4a", "on": "#ece9f5", "bg": "#0f0a1f", "ink": "#ece9f5", "mut": "#a8a0c2", "acc": "#b9a5d6", "back": "#20173c"}, "light": {"field": "#d3cfe2", "on": "#130c28", "bg": "#261a4a", "ink": "#f0edf8", "mut": "#bab2d2", "acc": "#b9a5d6", "back": "#3a2c64"}}
+]

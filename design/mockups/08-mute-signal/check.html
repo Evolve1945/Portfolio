@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Layout check</title><pre id="o">running</pre><script>
+// Every piece of text must be visible: a point on it must hit it, not the wall or a zone. ?l=en|fr|id
+const f={en:'index.html',fr:'fr.html',id:'identity.html'}[new URLSearchParams(location.search).get('l')||'en'],bad=[];let n=0,runs=0;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const test=(d,w,name)=>{runs++;if(d.documentElement.scrollWidth>w)bad.push(`${w} ${name}: page is ${d.documentElement.scrollWidth} wide`);
+ const tw=d.createTreeWalker(d.body,4);let t;while(t=tw.nextNode()){const e=t.parentElement;if(!t.data.trim()||e.closest('[aria-hidden=true],script,pre,[hidden]')||!e.getClientRects().length)continue;
+  const lit=e.matches('.wall a');if(lit&&name!='home')continue; // names under the open zone are covered on purpose
+  const r=d.createRange();r.selectNodeContents(t);for(const b of r.getClientRects()){if(b.width<2)continue;n++;const Q=lit?[[b.left+4,b.top+b.height*.45],[b.right-4,b.top+b.height*.45]]:[[b.left+1,b.top+b.height*.25],[b.right-2,b.top+b.height*.25],[b.left+1,b.top+b.height*.72],[b.right-2,b.top+b.height*.72]];for(const[x,y]of Q){const h=d.elementFromPoint(x,y);if(!h||!(h==e||e.contains(h)||h.contains(e)&&!h.matches('.sec,body,html,.wall *,main'))&&!(h.matches('.sec,.flow')&&e.closest('.flow')&&!e.closest('.zone'))){bad.push(`${w} ${name}: "${t.data.trim().slice(0,30)}" at ${x|0},${y|0} hits ${h?h.tagName+'#'+h.id+'.'+h.className:'nothing'}`);break}}}}};
+(async()=>{const W=[360,390,768,900,901,1024,1280,1440,1920];
+ await Promise.all(W.map(async w=>{const i=document.createElement('iframe');i.style=`width:${w}px;height:26000px;border:0;position:absolute;top:0;left:0`;i.src=f;document.body.append(i);await new Promise(r=>i.onload=r);i.D=i.contentDocument;await i.D.fonts.ready}));await wait(300);
+ for(const i of document.querySelectorAll('iframe')){const d=i.contentDocument,w=parseInt(i.style.width);d.head.insertAdjacentHTML('beforeend','<style>*{animation:none!important;pointer-events:auto!important}</style>');test(d,w,'home');for(const a of d.querySelectorAll('.wall a[data-go]')){a.click();test(d,w,a.dataset.go)}}
+ o.textContent=`RESULT ${f}: ${runs} views, ${n} pieces of text, ${bad.length} problems\n`+bad.join('\n');document.querySelectorAll('iframe').forEach(i=>i.remove())})().catch(e=>o.textContent='RESULT error '+e.stack)
+</script>

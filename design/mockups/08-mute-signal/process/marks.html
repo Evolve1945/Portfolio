@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Mark, four outlines</title><style>body{margin:0;background:#100d0e;color:#f1eded;font:16px sans-serif;padding:24px}div{display:flex;gap:40px;align-items:center;margin-bottom:26px}</style><body><script>
+// four rows of noise on a 16 grid; each mark is the wall minus the zone
+const M={"D the zone itself (chosen)":"M6 0H16V16H8V12H3V8H0V4H6Z","A straight zone":"M0 0H16V3H0ZM0 4.33H16V7.33H0ZM0 8.67H5V11.67H0ZM0 13H5V16H0Z","B stepped zone":"M0 0H16V3H0ZM0 4.33H9V7.33H0ZM0 8.67H4V11.67H0ZM0 13H7V16H0ZM14 13H16V16H14Z","C held inside":"M0 0H16V3H0ZM0 4.33H3V7.33H0ZM12 4.33H16V7.33H12ZM0 8.67H3V11.67H0ZM14 8.67H16V11.67H14ZM0 13H16V16H0Z"};
+for(const k in M)document.body.insertAdjacentHTML('beforeend','<div>'+[16,24,32,64,190].map(s=>`<svg width="${s}" height="${s}" viewBox="0 0 16 16" fill="currentColor"><path d="${M[k]}"/></svg>`).join('')+k+'</div>')</script></body></html>

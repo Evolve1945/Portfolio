@@ -46,3 +46,11 @@ visualized in-use in the "Palette Atlas" artifact. Pick palette → apply to cho
 Counter-round on request: `design/palettes/palettes-50-explore.md` — 50 palettes deliberately
 outside stated tastes (warm/pastel/pop/retro/luxe/gourmand), typography customized per palette
 (35 researched display faces). Purpose: test the boundaries of the "no" list before locking.
+
+## 9. Mute  ← added 2026-12-24
+Identity direction "counted silence": the long rest from sheet music (thick bar, two end lines, number) counts the commits
+Rudolf wrote himself; type weight says how sure he is of a skill; one voice at a time, everything else turned down.
+Pages: `design/mockups/07-mute/index.html` and `identity.html`. Every prompt and its list of flaws: `PROMPTS.md` there.
+Palettes: `design/palettes/mute-10.json`; `node design/palettes/build-mute.mjs` checks contrast and fills the pages.
+Online: https://claude.ai/artifact/Twxy37a3fy96KBezmMqBK8. No palette chosen yet.
+Rejected on the same day: `06-mute-palettes` and `design/render` (game gadget and character, "AI slop, no identity").

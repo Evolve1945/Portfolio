@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mute palettes</title>
+<meta name="claude:search" content="Ten colour palettes for a developer portfolio, laid out like the Rainbow Six Siege page for the operator Mute. Path-traced pictures show a masked figure with a taped cross beside a torn metal shutter, and his signal disruptor, which opens with a slider. Pick a palette in dark or light, shortlist favourites, read contrast figures and copy the CSS.">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;700;800&family=Archivo:wght@400;500;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-weight:700;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,6vw,76px)}h2{font-size:clamp(42px,5vw,64px)}h3{font-size:30px}p{margin:0}
+.mut{color:var(--mut)}.pad{padding-inline:max(16px,5vw)}
+.lab{font:700 15px/1.3 "Space Mono",ui-monospace,monospace;color:var(--acc);text-transform:uppercase}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--mut);border-bottom-width:4px;background:var(--bg);font-weight:500}
+.btn.on{background:var(--acc);border-color:var(--acc);color:var(--fg)}
+#hero{position:relative;height:min(800px,calc(100vh - 60px));min-height:640px;overflow:hidden;background:var(--sur)}
+#pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 100%}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 88%,transparent) 12%,color-mix(in srgb,var(--bg) 55%,transparent) 34%,transparent 50%)}
+.op{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding-block:24px 34px}
+.op>div{width:min(430px,100%)}
+.who{display:flex;gap:16px;align-items:center;margin-bottom:22px}.who svg{flex:none;width:64px;height:64px}
+.fact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline;margin-bottom:18px}
+.rule{border-bottom:1px solid var(--mut);padding-bottom:4px;margin-bottom:6px}
+.met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:16px 0 24px}
+.dots{display:flex;gap:6px}.dots i{width:20px;height:20px;border:2px solid var(--mut);border-radius:50%;padding:3px;opacity:.55}.dots i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:var(--mut)}
+.dots i.f{border-color:var(--ink);opacity:1}.dots i.f::after{background:var(--ink)}
+#pick{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
+#pick button{height:60px;border:0;border-bottom:5px solid transparent;padding:0;font:700 15px "Space Mono",monospace}
+#pick button[aria-pressed=true]{border-bottom-color:var(--ink)}
+.now{padding-block:22px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}.now p{max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.sec{padding-block:clamp(44px,6vw,84px)}.alt{background:var(--sur)}
+#abil{scroll-margin-top:48px}.sheet{background:#eceded;color:#141618}
+.sheet .in2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:28px;align-items:center}
+.sheet p{max-width:44ch;margin-top:14px}.sheet h3{font-weight:600;font-size:clamp(26px,3vw,38px);margin-top:4px}
+.moni{position:relative;aspect-ratio:3/2}.moni img{width:100%;height:100%;display:block}
+.moni svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.moni span{position:absolute;font-weight:600;font-size:15px;line-height:1.25;width:150px}.moni small{display:block;font-size:14px;font-weight:400}
+.open{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.frm{position:relative;aspect-ratio:3/2;background:#dfe1e2}.frm img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.open label{display:block;font-weight:600;margin:24px 0 4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--mut)}input[type=range]::-moz-range-track{height:4px;background:var(--mut)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:32px;margin-top:-14px;background:var(--acc)}input[type=range]::-moz-range-thumb{width:16px;height:32px;border:0;border-radius:0;background:var(--acc)}
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px;margin-top:28px}.kit h3{font-size:24px;margin-bottom:8px}
+.box{border:1px solid var(--mut);padding:18px;height:calc(100% - 32px);display:flex;flex-direction:column;gap:12px}.box strong{font:700 30px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;text-transform:uppercase}.box .dots{margin-top:auto}
+.bio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:28px}.bio .box{height:auto;gap:6px}.bio h3{color:var(--mut);font-size:24px}
+.pal{padding-block:52px 28px}.pal p{max-width:60ch;margin-top:12px}
+.band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);scroll-margin-top:60px}.band[hidden]{display:none}
+.half{background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+.half img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.in{padding:26px max(16px,4vw) 44px;display:flex;flex-direction:column;gap:14px;flex:1}.in h2{font-size:clamp(34px,4vw,48px)}
+.card{background:var(--sur);border:1px solid var(--line);padding:16px}.card strong{display:block}.card u{color:var(--acc)}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:auto}
+.sw button{height:60px;border:1px solid var(--line);padding:0 0 6px;display:flex;align-items:flex-end;justify-content:center;font:700 13px "Space Mono",monospace}
+footer{padding-block:36px 60px;color:var(--mut)}footer p{max-width:80ch}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}#msg.on{opacity:1}
+@media(max-width:820px){
+#hero{height:auto;min-height:0}#pic{position:relative;height:auto;aspect-ratio:1/1;object-position:78% 100%}#hero::after{display:none}.op{height:auto;padding-block:20px 28px}.op .top{position:absolute;top:calc(-100vw + 14px);left:max(16px,5vw)}
+.sheet .in2,.open,.band{grid-template-columns:minmax(0,1fr)}.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.bio{grid-template-columns:minmax(0,1fr)}
+#pick button{height:48px;font-size:13px}.sw button{font-size:0}
+.moni{aspect-ratio:auto}.moni svg{display:none}.moni img{height:auto}.moni span{position:static;display:block;width:auto;margin-top:10px}}
+@media(max-width:460px){.kit{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header id="hero"><img id="pic" alt="A figure in a black hood, pale goggles and a twin-filter respirator with a taped cross, beside a torn metal shutter and open sky">
+<div class="op pad"><div class="top"><button class="btn" id="mode">Show light</button></div>
+<div><div class="who"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 0h56l4 6v52l-6 6H4l-4-6V6z" fill="var(--acc)"/><g fill="var(--fg)"><path d="M12 17l6-6 35 36-6 6z"/><path d="M47 11l6 6-35 36-6-6z"/></g></svg><h1>Rudolf Krylov</h1></div>
+<div class="fact"><span class="lab">Role</span><span>Computer-engineering student</span><span class="lab">School</span><span>EFREI Paris</span></div>
+<p class="lab rule">Specialties</p><p>AI agents, resilient systems, web</p>
+<div class="met" id="met"></div>
+<p style="margin-bottom:20px">I build systems and learn by deploying them.</p><button class="btn on" id="work">View the work</button></div></div></header>
+<nav id="pick" aria-label="Choose a palette"></nav>
+<div class="now pad"><p id="now"></p><div class="row"><button class="btn" id="only" aria-pressed="false">Show kept only</button><button class="btn" id="copy">Copy as CSS variables</button></div></div>
+<section class="sheet sec pad" id="abil"><div class="in2"><div><h2>Ecosystem</h2><h3>Unique ability</h3><p>Self-healing AI agent infrastructure that runs, recovers, and remembers on its own. Shown as Mute's own unique ability, the GC90 "Moni" signal disruptor.</p></div>
+<div class="moni"><img src="img/sheet.webp" alt="The GC90 Moni signal disruptor: black rubber frame, metal cooling fins, green display, four antennas and two side handles"><svg viewBox="0 0 300 200" id="call" aria-hidden="true"></svg><span data-c="0">Four antennas<small>23 specialised agents</small></span><span data-c="1">Activation levers<small>3 models, with failover</small></span><span data-c="2">Digital display<small>35 dashboard views</small></span><span data-c="3">Planted on floors<small>9 memory collections</small></span></div></div></section>
+<section class="sec pad"><div class="open"><div class="frm" id="frm"></div><div><h2>Push the handles out</h2><p class="mut" style="margin-top:14px">In Ubisoft's concept art, the antennas rise as the side handles are pushed out. Drag to open it.</p><label for="fold">Handles</label><input id="fold" type="range" min="0" max="10" step="1" value="10"></div></div></section>
+<section class="sec pad alt"><h2>Loadout</h2><div class="kit" id="kit"></div></section>
+<section class="sec pad"><h2>Biography</h2><div class="bio"><div class="box"><h3>Real name</h3><p>Rudolf Krylov</p></div><div class="box"><h3>Unit</h3><p>EFREI Paris, computer engineering</p></div><div class="box"><h3>Available</h3><p>Apprenticeship, 2028</p></div></div></section>
+<div class="pal pad alt"><h2>Ten palettes</h2><p class="mut">Each in dark and light, on the same picture. Click a colour to copy it.</p></div>
+<main id="all"></main>
+<footer class="pad"><p>Fan-made study, not affiliated with Ubisoft. Mute, the GC90 "Moni" and Rainbow Six Siege belong to Ubisoft. The pictures were modelled and rendered by script from published reference images; no game file or artwork is included.</p></footer>
+<div id="msg" role="status"></div>
+<script>{
+const P=/*DATA*/;
+const $=i=>document.getElementById(i),K=['bg','sur','ink','mut','acc','fg','line','sur2','fnt'];
+const vars=v=>K.map((k,i)=>`--${k}:${v[i]}`).join(';');
+let cur=1,dark=true,kept=[],only=false;
+try{const s=JSON.parse(localStorage.getItem('mute-pal')||'{}');if(P[s.c])cur=s.c;if(s.d===false)dark=false;if(Array.isArray(s.k))kept=s.k.filter(i=>P[i])}catch(e){}
+const LV=['Learning','Practised','Confident'],dots=(l,t)=>`<div class="dots" role="img" aria-label="${t}: ${LV[l-1]}">${[1,2,3].map(n=>`<i class="${n<=l?'f':''}"></i>`).join('')}</div>`;
+$('met').innerHTML=[['Python',3],['Linux',2],['React',1]].map(([n,l])=>`<div><p class="lab rule">${n}</p>${dots(l,n)}</div>`).join('');
+$('kit').innerHTML=[['Primary','Python','Ecosystem, Chatbot, Cyberpix',3],['Secondary','React and Next.js','This website',1],['Gadget','Linux','Studied and self-taught',2],['Gadget','CI/CD','GitHub Actions, on two projects',2]].map(([a,b,c,l])=>`<div><h3>${a}</h3><div class="box"><strong>${b}</strong><span class="mut">${c}</span>${dots(l,b)}</div></div>`).join('');
+/* callouts: [marker x,y, elbow x,y, line end x, label left, label top] in the 300 x 200 picture */
+const C=[[124,51,104,58,50,17,30],[224,86,240,68,298,80,24.5],[155,110,197,130,262,66,66],[117,161,131,174,192,44,88]];
+$('call').innerHTML=C.map(([x,y,a,b,e])=>`<path d="M${x} ${y}L${a} ${b}H${e}" fill="none" stroke="#141618" stroke-width=".6"/><g transform="translate(${x} ${y})"><path d="M0-6L3.8 0 0 6-3.8 0z" fill="#fff" stroke="#141618" stroke-width="1.4"/><path d="M0-2.4L1.5 0 0 2.4-1.5 0z" fill="#141618"/></g>`).join('');
+document.querySelectorAll('[data-c]').forEach(s=>{const c=C[s.dataset.c];if(innerWidth>820){s.style.left=c[5]+'%';s.style.top=c[6]+'%'}});
+$('frm').innerHTML=Array.from({length:11},(_,i)=>`<img src="img/deploy${String(i).padStart(2,'0')}.webp" alt="${i==10?'The disruptor open, antennas raised':''}">`).join('');
+const fold=()=>{[...$('frm').children].forEach((m,i)=>m.style.visibility=i==$('fold').value?'visible':'hidden');$('fold').setAttribute('aria-valuetext',$('fold').value*10+'% open')};$('fold').oninput=fold;fold();
+const lu=h=>[.2126,.7152,.0722].reduce((s,w,i)=>{const v=parseInt(h.slice(1+i*2,3+i*2),16)/255;return s+w*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)},0);
+const cr=(a,b)=>{const[x,y]=[lu(a),lu(b)].sort((p,q)=>q-p);return((x+.05)/(y+.05)).toFixed(1)};
+const rt=v=>`<p class="mut">Contrast with the background: text ${cr(v[2],v[0])}, muted ${cr(v[3],v[0])}, accent ${cr(v[4],v[0])}.</p>`;
+const sw=v=>`<div class="sw">${v.slice(0,5).map((h,i)=>`<button data-h="${h}" aria-label="Copy ${h}" style="background:${h};color:${i>1?v[0]:v[2]}">${h.slice(1)}</button>`).join('')}</div>`;
+$('pick').innerHTML=P.map((p,i)=>`<button title="${p.name}" aria-label="${p.name}" data-i="${i}">${p.n}</button>`).join('');
+$('all').innerHTML=P.map((p,i)=>`<section class="band" id="p${p.n}"><div class="half" style="${vars(p.D)}"><img loading="lazy" src="img/ledge-${p.n}-dark.jpg" alt="The disruptor on a ledge in ${p.name}, dark"><div class="in"><h2>${p.name}</h2><p>${p.why}</p><p class="mut">${p.from}. ${p.measured}.</p>${sw(p.D)}${rt(p.D)}<div class="row"><button class="btn on" data-go="${i}">Try it on the page</button><button class="btn" data-css="${i}">Copy CSS</button><button class="btn" data-keep="${i}">Keep</button></div></div></div>
+<div class="half" style="${vars(p.L)}"><img loading="lazy" src="img/ledge-${p.n}-light.jpg" alt="The disruptor on a ledge in ${p.name}, light"><div class="in"><h2>Ecosystem</h2><p>Self-healing AI agent infrastructure that runs, recovers, and remembers on its own.</p><div class="card"><strong>Advanced, 2026</strong><span class="mut">Python and FastAPI.</span> <u>What I can defend</u></div>${sw(p.L)}${rt(p.L)}</div></div></section>`).join('');
+const css=p=>{const b=v=>`  --background: ${v[0]};\n  --surface: ${v[1]};\n  --surface-2: ${v[7]};\n  --foreground: ${v[2]};\n  --muted: ${v[3]};\n  --faint: ${v[8]};\n  --border: ${v[6]};\n  --accent: ${v[4]};\n  --accent-fg: ${v[5]};`;return `/* ${p.name} */\n:root {\n${b(p.L)}\n}\n\n.dark {\n${b(p.D)}\n}\n`};
+let tm;const say=t=>{$('msg').textContent=t;$('msg').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('msg').classList.remove('on'),1600)};
+const copy=(t,l)=>navigator.clipboard.writeText(t).then(()=>say('Copied '+l),()=>say('Copy was blocked by the browser'));
+const marks=()=>{if(!kept.length)only=false;document.querySelectorAll('.band').forEach((s,i)=>{const k=kept.includes(i),b=s.querySelector('[data-keep]');b.textContent=k?'Kept':'Keep';b.setAttribute('aria-pressed',k);s.hidden=only&&!k});$('only').textContent=only?'Show all ten':`Show kept only (${kept.length})`;$('only').setAttribute('aria-pressed',only)};
+const show=()=>{marks();const p=P[cur],v=dark?p.D:p.L;document.body.style.cssText=vars(v)+`;color-scheme:${dark?'dark':'light'}`;$('pic').src=`img/hero-${p.n}-${dark?'dark':'light'}.jpg`;
+[...$('pick').children].forEach((b,i)=>{const w=dark?P[i].D:P[i].L;b.style.background=w[4];b.style.color=w[5];b.setAttribute('aria-pressed',i===cur)});
+$('mode').textContent=dark?'Show light':'Show dark';$('now').innerHTML=`<b>${p.name}.</b> ${p.why}`;
+try{localStorage.setItem('mute-pal',JSON.stringify({c:cur,d:dark,k:kept}))}catch(e){}};
+const still=matchMedia('(prefers-reduced-motion: reduce)'),beh=()=>still.matches?'auto':'smooth';
+$('work').onclick=()=>$('abil').scrollIntoView({behavior:beh()});
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;show()}};
+$('only').onclick=()=>{if(!kept.length)return say('Keep a palette first');only=!only;marks()};
+$('mode').onclick=()=>{dark=!dark;show()};$('copy').onclick=()=>copy(css(P[cur]),P[cur].name);
+$('all').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.keep){const i=+d.keep;kept=kept.includes(i)?kept.filter(k=>k!==i):[...kept,i].sort((a,b)=>a-b);show()}else if(d.h)copy(d.h,d.h);else if(d.css)copy(css(P[d.css]),P[d.css].name);else{cur=+d.go;show();scrollTo({top:0,behavior:beh()})}};
+show();
+}</script></body></html>

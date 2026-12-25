@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mute, version 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@100..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}p{margin:0}.mut{color:var(--mut)}
+h2,.d{font-family:Epilogue,"Helvetica Neue",Arial,sans-serif;font-weight:800;line-height:1;letter-spacing:-.045em;margin:0;text-wrap:balance}
+#page{margin-inline:max(18px,3.4vw);border-inline:2px solid var(--ink)}
+header{display:flex;gap:26px;padding:22px 28px;align-items:center;flex-wrap:wrap}header nav{display:flex;gap:24px;margin-left:auto}header a{text-decoration:none}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;padding:5vh 28px 0;gap:28px}
+.top .d{font-size:clamp(150px,25vw,360px);line-height:.72;letter-spacing:-.07em;padding-bottom:22px}.top p{max-width:22ch;padding-bottom:20px}.top p:last-child{justify-self:end}
+#bar{display:flex;height:clamp(70px,13vh,130px);gap:2px}#bar button{background:color-mix(in srgb,var(--mut) 34%,var(--bg));height:100%;transition:background-color .25s}#bar button:hover{background:color-mix(in srgb,var(--mut) 60%,var(--bg))}#bar button[aria-pressed=true]{background:var(--acc)}
+#names{position:relative;height:34px;font-size:15px;color:var(--mut)}#names span{position:absolute;top:8px;white-space:nowrap}#names .on{color:var(--ink);font-weight:600}
+#say{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:36px 28px 13vh}#say h2{font-size:clamp(36px,4.6vw,64px)}#say p{max-width:46ch}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;padding:0 28px 15vh}.two h2{font-size:clamp(30px,3.4vw,46px)}.two p{margin-top:18px;max-width:50ch}
+pre{margin:0;overflow-x:auto;font:15px/1.75 "IBM Plex Mono",monospace;color:color-mix(in srgb,var(--mut) 75%,var(--bg))}pre b{font-weight:500;color:var(--ink)}
+.vol{padding:0 28px 15vh;font-family:Epilogue,sans-serif;line-height:1.08;letter-spacing:-.03em}.vol i{font-style:normal;margin-right:.35em}.l3{font-size:clamp(56px,10.5vw,150px);font-weight:900;letter-spacing:-.06em;line-height:.9}.l2{font-size:clamp(24px,3.1vw,42px);font-weight:500}.l1{font-size:19px;font-weight:300;color:var(--mut);letter-spacing:0}
+footer{padding:0 28px 60px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style></head><body><div id="page">
+<header><span class="d" style="font-size:20px;letter-spacing:-.02em">Rudolf Krylov</span><nav><a href="#s">Skills</a><a href="#n">Notes</a><a href="#c">CV</a><a href="#c">Contact</a></nav></header>
+<div class="top"><p>I build systems and learn by deploying them.</p><div class="d">587</div><p class="mut">commits. Open to a 2028 developer apprenticeship, internships sooner.</p></div>
+<div id="bar"></div><div id="names"></div><div id="say"></div>
+<section class="two"><div><h2>What I can defend</h2><p>I can explain the queue and circuit-breaker logic, the multi-model failover chain, and the RAG flow; I designed the architecture and I operate it.</p><p class="mut">It's built with AI assistance: I direct the architecture and understand its core, but I didn't write every line, and I say so plainly.</p></div>
+<pre><code>def record_failure(self) -> None:
+    with self._lock:
+        self.failures += 1
+        self.last_failure_time = time.time()
+        if self.failures >= self.failure_threshold:
+<b>            self.state = CircuitState.OPEN</b></code></pre></section>
+<section class="vol" id="s"><i class="l3">Python</i><i class="l2">C, Java, JavaScript, SQL, semantic HTML and CSS, Tailwind CSS, responsive design, algorithms,</i> <i class="l1">React, Next.js, FastAPI, WebSocket,</i> <i class="l3">Git</i> <i class="l2">Linux, CI/CD, SQLite, RAG, vector search, LLM agents, multi-model failover, resilience patterns, concurrency.</i></section>
+<footer><span>rudolfkrylov.pro@gmail.com</span><span class="mut">Built with Next.js and TypeScript.</span></footer></div>
+<script>{const P=/*DATA*/;const W=[["Portfolio",217,"The site you're reading: a bilingual, self-updating portfolio built as my way into modern web development."],["Chatbot",180,"TF-IDF analysis of the inauguration speeches of France's last six presidents."],["Ecosystem",155,"Self-healing AI agent infrastructure that runs, recovers, and remembers on its own."],["Cyberpix",22,"An unfinished 2D cyberpunk platformer-shooter in Python, made for an NSI class."],["Web project",13,"A responsive multi-page site built for EFREI's TI402 web module."]];
+const K=['bg','sur','ink','mut','acc','fg','line','sur2','fnt'],q=new URLSearchParams(location.search),p=P[(q.get('p')||3)-1],v=q.get('t')=='light'?p.L:p.D;document.body.style.cssText=K.map((k,i)=>`--${k}:${v[i]}`).join(';');
+const $=i=>document.getElementById(i);let on=2;const draw=()=>{let x=0;$('bar').innerHTML=W.map(([n,c],i)=>`<button data-i="${i}" style="flex:${c}" aria-label="${n}, ${c} commits" aria-pressed="${i==on}"></button>`).join('');$('names').innerHTML=W.map(([n,c],i)=>{const l=x;x+=c/5.87;return i>2&&i!=on?'':`<span class="${i==on?'on':''}" style="${i>2?'right:8px':`left:calc(${l}% + 8px)`}">${n} ${c}</span>`}).join('');$('say').innerHTML=`<h2>${W[on][0]}</h2><p>${W[on][2]}</p>`};draw();$('bar').onclick=e=>{const b=e.target.closest('button');if(b){on=+b.dataset.i;draw()}}}</script></body></html>

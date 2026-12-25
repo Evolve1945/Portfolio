@@ -1,0 +1,21 @@
+{
+ "n": 10,
+ "name": "Dark woodland",
+ "from": "His S.A.S. Dark Woodland uniform, by name",
+ "measured": "#3e4639 deep green and #c8bba6 sand, from your colour story; the uniform itself was not measured",
+ "why": "Forest and sand. The quietest, and the least like a developer portfolio.",
+ "dark": [
+  "#10140f",
+  "#1b211a",
+  "#e7e9e0",
+  "#949c8c",
+  "#c8bba6"
+ ],
+ "light": [
+  "#d8dccf",
+  "#e9ece2",
+  "#1a1f17",
+  "#4d5546",
+  "#3e4639"
+ ]
+}
